@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en" class="noise-wrapper">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KRZEE — Wear Your Identity</title>
+    <meta name="description"
+        content="KRZEE — Mumbai-made Gen-Z streetwear. Fashion isn't about following trends — it's about creating your own." />
+
+    <!-- ============ FONTS ============ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+    <link rel="preconnect" href="https://prod.spline.design" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- ============ TAILWIND (play CDN) + custom config ============ -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        asphalt: '#121212',
+                        concrete: '#F3F1EA',
+                        hazard: '#FF4B1F',
+                        citron: '#D6FF4A',
+                        steel: '#6B6D70',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                        sync: ['Syncopate', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- ============ ENHANCED STYLES ============ -->
+    <style>
+        :root {
+            --asphalt: #121212;
+            --concrete: #F3F1EA;
+            --hazard: #FF4B1F;
+            --citron: #D6FF4A;
+            --steel: #6B6D70;
+        }
+
+
+
+        /* ============ PRELOADER ============ */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            background: var(--asphalt);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        #preloader .preloader-text {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            color: var(--concrete);
+            letter-spacing: -0.02em;
+            line-height: 0.85;
+            text-align: center;
+        }
+
+        #preloader .preloader-text .char {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(60px) rotateX(-40deg);
+            animation: preloaderCharIn 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes preloaderCharIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        #preloader .preloader-bar {
+            width: 0%;
+            height: 3px;
+            background: var(--hazard);
+            margin-top: 2rem;
+            max-width: 200px;
+            transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        #preloader .preloader-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: var(--steel);
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* ============ NOISE OVERLAY ============ */
+        #noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99990;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+            background-size: 180px 180px;
+        }
+
+        /* ============ GLITCH TEXT ============ */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .glitch-text:hover::before {
+            opacity: 0.7;
+            color: #FF4B1F;
+            animation: glitchShift 0.3s infinite;
+            clip-path: inset(20% 0 50% 0);
+        }
+
+        .glitch-text:hover::after {
+            opacity: 0.7;
+            color: #D6FF4A;
+            animation: glitchShift 0.3s infinite reverse;
+            clip-path: inset(55% 0 15% 0);
+        }
+
+        @keyframes glitchShift {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-3px, 2px);
+            }
+
+            40% {
+                transform: translate(3px, -1px);
+            }
+
+            60% {
+                transform: translate(-2px, -3px);
+            }
+
+            80% {
+                transform: translate(1px, 3px);
+            }
+
+            100% {
+                transform: translate(0);
+            }
+        }
+
+
+
+        /* ============ CARD 3D TILT ============ */
+        .tilt-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.1s ease-out;
+        }
+
+        .tilt-card-inner {
+            transform-style: preserve-3d;
+        }
+
+        /* ============ IMAGE REVEAL ON SCROLL ============ */
+        .img-reveal-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-reveal-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--hazard);
+            z-index: 2;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .img-reveal-wrap.revealed::after {
+            animation: reveal-sweep 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        .img-reveal-wrap img {
+            opacity: 0;
+            transform: scale(1.1);
+            transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1) 0.6s, opacity 0.6s ease 0.6s;
+        }
+
+        .img-reveal-wrap.revealed img {
+            opacity: 1;
+            transform: scale(1.0);
+        }
+
+        @keyframes reveal-sweep {
+            0% {
+                transform: scaleX(0);
+                transform-origin: left;
+            }
+            50% {
+                transform: scaleX(1);
+                transform-origin: left;
+            }
+            50.1% {
+                transform-origin: right;
+            }
+            100% {
+                transform: scaleX(0);
+                transform-origin: right;
+            }
+        }
+
+        /* ============ SECTION DIVIDERS ============ */
+        .section-divider {
+            position: relative;
+            height: 60px;
+            overflow: hidden;
+            margin-top: -1px;
+        }
+
+        .section-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+        }
+
+        /* ============ MAGNETIC BUTTON ============ */
+        .magnetic-btn {
+            display: inline-flex;
+            position: relative;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* ============ TEXT SCRAMBLE ============ */
+        .scramble-text {
+            display: inline-block;
+        }
+
+        /* ============ ENHANCED MARQUEE ============ */
+        .marquee-enhanced {
+            position: relative;
+        }
+
+        .marquee-enhanced::before,
+        .marquee-enhanced::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 80px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .marquee-enhanced::before {
+            left: 0;
+            background: linear-gradient(to right, #FF4B1F, transparent);
+        }
+
+        .marquee-enhanced::after {
+            right: 0;
+            background: linear-gradient(to left, #FF4B1F, transparent);
+        }
+
+        /* ============ SHAKE ANIMATION ============ */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-6px);
+            }
+
+            40% {
+                transform: translateX(6px);
+            }
+
+            60% {
+                transform: translateX(-4px);
+            }
+
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .border-error {
+            border-color: #FF4B1F !important;
+            box-shadow: 0 0 8px rgba(255, 75, 31, 0.5);
+        }
+
+        .size-btn.active {
+            border-color: #D6FF4A !important;
+            color: #D6FF4A !important;
+            background: rgba(214, 255, 74, 0.1) !important;
+            font-weight: 700;
+        }
+
+        /* ============ COUNTER SECTION ============ */
+        .counter-digit {
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ============ HOVER GLOW ============ */
+        .hover-glow {
+            transition: box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .hover-glow:hover {
+            box-shadow: 0 0 40px rgba(214, 255, 74, 0.2), 0 0 80px rgba(255, 75, 31, 0.1);
+            border-color: rgba(214, 255, 74, 0.5) !important;
+        }
+
+        /* ============ CSS TAG FLIP (FALLBACK) ============ */
+        .card-perspective {
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 200px;
+            height: 280px;
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d;
+        }
+
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 8px;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* ============ BTN HAZARD ============ */
+        .btn-hazard {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: #FF4B1F;
+            color: #fff;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+        }
+
+        .btn-hazard:hover {
+            background: #D6FF4A;
+            color: #121212;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+            padding-right: 2.8rem;
+        }
+
+        .btn-hazard::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%) skewX(-15deg);
+            transition: transform 0.5s;
+        }
+
+        .btn-hazard:hover::after {
+            transform: translateX(100%) skewX(-15deg);
+        }
+
+        /* ============ REVEAL ENHANCED ============ */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1),
+                transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ LINK SWEEP ============ */
+        .link-sweep {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s;
+        }
+
+        .link-sweep::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #FF4B1F;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .link-sweep:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* ============ BG GRID ============ */
+        .bg-grid {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* ============ GRAIN ============ */
+        .grain {
+            position: relative;
+        }
+
+        .grain::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.08;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+            background-size: 150px 150px;
+        }
+
+        /* ============ HERO BACKGROUND SYSTEM ============ */
+        #hero-image-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+            background: #a5c2d9;
+        }
+
+        #hero-image-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 10%;
+            display: block;
+            transform-origin: center;
+        }
+
+        @keyframes hero-smile-loop {
+
+            0%,
+            100% {
+                transform: scale(1.02) translate(0, 0);
+                filter: contrast(1.05) saturate(1.05) brightness(1.0);
+            }
+
+            50% {
+                transform: scale(1.07) translate(-0.5%, -0.5%);
+                filter: contrast(1.1) saturate(1.15) brightness(1.05);
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #hero-image-bg img {
+                animation: hero-smile-loop 16s ease-in-out infinite;
+            }
+        }
+
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1.0);
+            }
+
+            50% {
+                opacity: 0.75;
+                transform: scale(1.08);
+            }
+        }
+
+        .hero-rim-glow {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: radial-gradient(circle at 50% 55%, rgba(255, 75, 31, 0.35) 0%, rgba(255, 75, 31, 0) 65%);
+            mix-blend-mode: screen;
+            animation: glow-pulse 16s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .hero-grade {
+            background:
+                linear-gradient(180deg, rgba(18, 18, 18, .94) 0%, rgba(18, 18, 18, .35) 28%, rgba(18, 18, 18, .28) 55%, rgba(18, 18, 18, .72) 82%, rgba(18, 18, 18, .98) 100%),
+                linear-gradient(90deg, rgba(18, 18, 18, .55) 0%, rgba(18, 18, 18, 0) 30%, rgba(18, 18, 18, 0) 70%, rgba(18, 18, 18, .55) 100%);
+            mix-blend-mode: normal;
+        }
+
+        .hero-vignette {
+            background: radial-gradient(ellipse at 50% 50%, rgba(18, 18, 18, 0) 25%, rgba(18, 18, 18, .70) 75%, rgba(18, 18, 18, .95) 100%);
+        }
+
+        #hero-spotlight {
+            background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 35%), rgba(214, 255, 74, .10), rgba(255, 75, 31, .06) 45%, transparent 70%);
+            transition: background 0.15s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            #hero-spotlight {
+                display: none;
+            }
+        }
+
+        /* ============ AURORA BLOBS (fallback / base wash) ============ */
+        .aurora-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            will-change: transform;
+        }
+
+        .aurora-blob--hazard {
+            width: 55vw;
+            height: 55vw;
+            background: radial-gradient(circle, var(--hazard) 0%, transparent 70%);
+            top: -15%;
+            left: -10%;
+            animation: aurora-float-a 22s ease-in-out infinite;
+        }
+
+        .aurora-blob--citron {
+            width: 42vw;
+            height: 42vw;
+            background: radial-gradient(circle, var(--citron) 0%, transparent 70%);
+            bottom: -18%;
+            right: -8%;
+            opacity: 0.22;
+            animation: aurora-float-b 26s ease-in-out infinite;
+        }
+
+        .aurora-blob--steel {
+            width: 38vw;
+            height: 38vw;
+            background: radial-gradient(circle, #4a5a6b 0%, transparent 70%);
+            top: 30%;
+            right: 15%;
+            opacity: 0.3;
+            animation: aurora-float-c 30s ease-in-out infinite;
+        }
+
+        @keyframes aurora-float-a {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(6%, 8%) scale(1.15);
+            }
+        }
+
+        @keyframes aurora-float-b {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-8%, -6%) scale(1.1);
+            }
+        }
+
+        @keyframes aurora-float-c {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-5%, 10%) scale(1.08);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aurora-blob {
+                animation: none;
+            }
+        }
+
+        /* ============ GLASS PANEL ============ */
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.35);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(243, 241, 234, 0.08);
+        }
+
+        /* ============ TAG LABEL ============ */
+        .tag-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border: 1px solid currentColor;
+            border-radius: 2px;
+        }
+
+        /* smooth scroll behavior fallback */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            [data-reveal] {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ============ INSTA GALLERY HOVER ============ */
+        .insta-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .insta-card .insta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 18, 18, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+        }
+
+        .insta-card:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        .insta-card img {
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .insta-card:hover img {
+            transform: scale(1.08);
+        }
+    </style>
+
+    <link rel="stylesheet" href="krzee-shared.css">
+</head>
+
+<body class="bg-asphalt text-concrete font-body antialiased">
+
+    <!-- Scroll Reading Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-hazard via-citron to-hazard z-[100] w-0 transition-all duration-75"></div>
+
+    <!-- ============ PRELOADER ============ -->
+    <div id="preloader" aria-hidden="true">
+        <div class="preloader-text" id="preloader-text">KRZEE</div>
+        <div class="preloader-bar" id="preloader-bar"></div>
+        <div class="preloader-tag">Loading Identity…</div>
+    </div>
+
+
+
+    <!-- ============ NOISE OVERLAY ============ -->
+    <div id="noise-overlay" aria-hidden="true"></div>
+
+    <!-- ==================== NAV ==================== -->
+    <div id="site-nav"></div>
+
+    <!-- ==================== 1. HERO ==================== -->
+    <section id="hero" class="relative w-full h-[100svh] overflow-hidden" style="background: #a5c2d9;">
+
+        <!-- ============ LAYER 1 — responsive background image ============ -->
+        <div id="hero-image-bg" class="absolute inset-0 z-[1] overflow-hidden pointer-events-none" aria-hidden="true">
+            <picture>
+                <source media="(max-width: 768px)" srcset="assets/hero-bg-mobile.jpg">
+                <img src="assets/hero-bg-desktop.jpg" alt="KRZEE Streetwear Models" class="w-full h-full object-cover">
+            </picture>
+        </div>
+
+        <!-- ============ LAYER 1.5 — warm rim-light glow overlay (pulsing with mix-blend-mode: screen) ============ -->
+        <div class="absolute inset-0 z-[2] hero-rim-glow pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Foreground HTML layer -->
+        <div
+            class="relative z-10 h-full max-w-[1400px] mx-auto px-6 flex flex-col justify-end pb-[8vh] pointer-events-none">
+            <div class="pointer-events-auto max-w-3xl">
+                <h1 class="font-display text-white leading-[0.98] mb-6 drop-shadow-[0_4px_12px_rgba(18,18,18,0.25)]">
+                    <span class="overflow-hidden block">
+                        <span data-hero-line class="block text-[10vw] md:text-[6vw] lg:text-[5rem] uppercase tracking-tight">Wear Your Identity</span>
+                    </span>
+                </h1>
+                <div class="overflow-hidden mb-6">
+                    <div data-hero-line class="flex flex-wrap items-center gap-5">
+                        <a href="#collections" data-testid="hero-shop-btn" class="btn-hazard magnetic-btn">Shop the Drop
+                            <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <div class="overflow-hidden">
+                    <span data-hero-line
+                        class="inline-block bg-hazard text-white px-3 py-1.5 font-mono text-xs md:text-sm tracking-[.2em] uppercase font-bold scramble-text"
+                        data-scramble>MUMBAI // Est. 2023 // 19.0760° N, 72.8777° E</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- scroll hint -->
+        <div
+            class="absolute bottom-6 right-6 z-10 font-mono text-[10px] tracking-widest text-steel uppercase flex items-center gap-2">
+            <span>Scroll</span><span class="w-8 h-px bg-steel inline-block"></span>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ==================== -->
+    <section id="about" class="relative bg-asphalt text-concrete py-28 md:py-40 overflow-hidden">
+        <div class="absolute -top-1/3 -right-1/4 w-[45vw] h-[45vw] rounded-full pointer-events-none"
+            style="background:radial-gradient(circle, rgba(255,75,31,.10) 0%, transparent 70%); filter:blur(80px);"
+            aria-hidden="true"></div>
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="tag-label text-hazard mb-14 reveal" data-reveal>EST. 2023 — MUMBAI, INDIA</div>
+            <div class="grid md:grid-cols-2 gap-14 items-start">
+                <blockquote class="font-display text-white text-[9vw] md:text-[3.6rem] leading-[1.08] reveal"
+                    data-reveal>
+                    Fashion isn't about following trends — it's about <span class="text-hazard">creating your
+                        own.</span>
+                </blockquote>
+                <div class="reveal" data-reveal>
+                    <p class="text-concrete/80 text-base md:text-lg leading-relaxed">
+                        Founded in 2023, KRZEE was built with one mission — to create premium streetwear that combines
+                        quality craftsmanship with trend-forward designs. We believe every T-shirt should reflect your
+                        personality, so we use branded premium fabrics, modern fits, and vibrant graphics to create
+                        apparel that feels as good as it looks.
+                    </p>
+                    <p class="text-concrete/60 text-base leading-relaxed mt-5">
+                        From oversized silhouettes to classic regular fits, from stylish hoodies to adorable kids'
+                        collections and matching couple outfits, every product is designed and produced with attention
+                        to detail.
+                    </p>
+                    <div class="mt-10 flex flex-wrap gap-3 font-mono text-[11px] tracking-widest uppercase text-steel">
+                        <span
+                            class="border border-steel/40 px-3 py-1 hover-glow transition-all duration-300 hover:border-citron/60 hover:text-citron">Premium
+                            Fabrics</span>
+                        <span
+                            class="border border-steel/40 px-3 py-1 hover-glow transition-all duration-300 hover:border-citron/60 hover:text-citron">Modern
+                            Fits</span>
+                        <span
+                            class="border border-steel/40 px-3 py-1 hover-glow transition-all duration-300 hover:border-citron/60 hover:text-citron">Vibrant
+                            Graphics</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editorial Gallery (2 Seamless Interactive 3D Viewports) -->
+            <div class="mt-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Left 3D Sports Jacket Viewport (No Box) -->
+                <div class="relative h-[450px] md:h-[600px] flex items-center justify-center cursor-grab active:cursor-grabbing" data-reveal id="sports-jacket-container">
+                    <canvas id="sports-jacket-canvas" class="w-full h-full block z-10"></canvas>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 font-mono text-[9px] tracking-[.2em] text-citron bg-asphalt/70 backdrop-blur-sm px-4 py-2 border border-white/10 rounded pointer-events-none select-none text-center whitespace-nowrap">
+                        3D_PRODUCT // SPORTS_JACKET // DRAG TO ROTATE
+                    </div>
+                    <div id="sports-jacket-loader" class="absolute inset-0 flex items-center justify-center z-30 transition-opacity duration-500 pointer-events-none">
+                        <span class="font-mono text-xs text-citron tracking-widest uppercase animate-pulse">Loading 3D Model…</span>
+                    </div>
+                </div>
+
+                <!-- Right 3D Fleece Jacket Viewport (No Box) -->
+                <div class="relative h-[450px] md:h-[600px] flex items-center justify-center cursor-grab active:cursor-grabbing md:translate-y-16" data-reveal id="fleece-jacket-container">
+                    <canvas id="fleece-jacket-canvas" class="w-full h-full block z-10"></canvas>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 font-mono text-[9px] tracking-[.2em] text-hazard bg-asphalt/70 backdrop-blur-sm px-4 py-2 border border-white/10 rounded pointer-events-none select-none text-center whitespace-nowrap">
+                        3D_PRODUCT // FLEECE_JACKET // DRAG TO ROTATE
+                    </div>
+                    <div id="fleece-jacket-loader" class="absolute inset-0 flex items-center justify-center z-30 transition-opacity duration-500 pointer-events-none">
+                        <span class="font-mono text-xs text-hazard tracking-widest uppercase animate-pulse">Loading 3D Model…</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MARQUEE ==================== -->
+    <div class="bg-hazard text-white overflow-hidden py-5 select-none marquee-enhanced relative">
+        <div class="marquee-track flex" id="marquee">
+            <span class="font-display text-2xl md:text-3xl tracking-wide px-6 whitespace-nowrap flex-shrink-0">WEAR YOUR
+                IDENTITY ✳ MADE IN INDIA ✳ GEN-Z STREETWEAR ✳ EST. 2023 ✳ CREATE YOUR OWN ✳&nbsp;</span>
+            <span class="font-display text-2xl md:text-3xl tracking-wide px-6 whitespace-nowrap flex-shrink-0"
+                aria-hidden="true">WEAR YOUR IDENTITY ✳ MADE IN INDIA ✳ GEN-Z STREETWEAR ✳ EST. 2023 ✳ CREATE YOUR OWN
+                ✳&nbsp;</span>
+            <span class="font-display text-2xl md:text-3xl tracking-wide px-6 whitespace-nowrap flex-shrink-0"
+                aria-hidden="true">WEAR YOUR IDENTITY ✳ MADE IN INDIA ✳ GEN-Z STREETWEAR ✳ EST. 2023 ✳ CREATE YOUR OWN
+                ✳&nbsp;</span>
+        </div>
+    </div>
+
+    <!-- ==================== 3. COLLECTIONS ==================== -->
+    <section id="collections" class="relative bg-concrete text-asphalt py-28 md:py-40">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+                <div>
+                    <div class="tag-label text-hazard mb-6 reveal" data-reveal>THE COLLECTIONS — DROP 01</div>
+                    <h2 class="font-display text-[13vw] md:text-[6rem] leading-[0.94] reveal" data-reveal>Pick
+                        Your<br />Uniform</h2>
+                </div>
+                <p class="font-body text-steel max-w-xs leading-relaxed text-sm md:text-base reveal" data-reveal>Five ways to wear your identity. Every
+                    silhouette engineered from premium branded fabric.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="collections-grid">
+                <!-- injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3.5 STATS COUNTER ==================== -->
+    <section id="stats" class="relative bg-asphalt text-concrete py-20 md:py-28 overflow-hidden grain">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal" data-reveal>
+                    <div class="font-display text-[10vw] md:text-[5rem] text-hazard leading-none counter-digit"
+                        data-count="5000" data-suffix="+">0</div>
+                    <p class="font-mono text-[10px] tracking-widest text-steel mt-2 uppercase">Happy Customers</p>
+                </div>
+                <div class="reveal" data-reveal>
+                    <div class="font-display text-[10vw] md:text-[5rem] text-citron leading-none counter-digit"
+                        data-count="50" data-suffix="+">0</div>
+                    <p class="font-mono text-[10px] tracking-widest text-steel mt-2 uppercase">Unique Designs</p>
+                </div>
+                <div class="reveal" data-reveal>
+                    <div class="font-display text-[10vw] md:text-[5rem] text-white leading-none counter-digit"
+                        data-count="3" data-suffix="">0</div>
+                    <p class="font-mono text-[10px] tracking-widest text-steel mt-2 uppercase">Years of Excellence</p>
+                </div>
+                <div class="reveal" data-reveal>
+                    <div class="font-display text-[10vw] md:text-[5rem] text-hazard leading-none counter-digit"
+                        data-count="100" data-suffix="%">0</div>
+                    <p class="font-mono text-[10px] tracking-widest text-steel mt-2 uppercase">Made in India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. WHY CHOOSE (care label) ==================== -->
+    <section id="why" class="relative bg-asphalt text-concrete py-28 md:py-40 overflow-hidden bg-grid">
+        <div class="max-w-[800px] mx-auto px-6">
+            <div class="tag-label text-citron mb-14 reveal mx-auto" data-reveal style="display:inline-flex;">TECHNICAL
+                INFO — SPECS</div>
+            <div class="border-2 border-dashed border-concrete/20 p-8 md:p-12 bg-black/45 backdrop-blur-md relative reveal hover-glow transition-all duration-500"
+                data-reveal>
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-concrete/20 pb-6 mb-8 gap-4">
+                    <div>
+                        <h2 class="font-display text-white text-4xl md:text-5xl leading-tight mb-1">KRZEE // CARE SPEC</h2>
+                        <span class="font-mono text-[9px] tracking-[0.2em] text-steel block mt-1">MUMBAI DEPT. / STYLE CODE #KRZ-2025</span>
+                    </div>
+                    <div class="flex gap-4 text-concrete/60">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 21a9 9 0 0 0 9-9v-1l-3-3H6L3 11v1a9 9 0 0 0 9 9z M6 13h12"></path>
+                        </svg>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M3 3l18 18M19 5L5 19 M6 5h12v14H6Z"></path>
+                        </svg>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M4 19h16 M12 5l6 7H6z"></path>
+                        </svg>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <path d="M8 8l8 8 M16 8l-8 8"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="divide-y divide-concrete/10" id="care-list"><!-- injected --></div>
+                <div class="border-t border-concrete/20 mt-8 pt-8 flex flex-col items-center gap-2">
+                    <div class="w-48 h-10 flex gap-[2px] items-center text-concrete/40 select-none">
+                        <div class="bg-current w-[3px] h-full"></div>
+                        <div class="bg-current w-[1px] h-full"></div>
+                        <div class="bg-current w-[4px] h-full"></div>
+                        <div class="bg-current w-[2px] h-full"></div>
+                        <div class="bg-current w-[1px] h-full"></div>
+                        <div class="bg-current w-[3px] h-full"></div>
+                        <div class="bg-current w-[1px] h-full"></div>
+                        <div class="bg-current w-[4px] h-full"></div>
+                        <div class="bg-current w-[2px] h-full"></div>
+                        <div class="bg-current w-[1px] h-full"></div>
+                        <div class="bg-current w-[3px] h-full"></div>
+                        <div class="bg-current w-[1px] h-full"></div>
+                        <div class="bg-current w-[4px] h-full"></div>
+                        <div class="bg-current w-[2px] h-full"></div>
+                        <div class="bg-current w-[1px] h-full"></div>
+                        <div class="bg-current w-[3px] h-full"></div>
+                    </div>
+                    <span class="font-mono text-[8px] tracking-[0.3em] text-steel">*KRZEE-QUALITY-STREETWEAR*</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INSTAGRAM-STYLE GALLERY ==================== -->
+    <section id="gallery" class="relative bg-concrete text-asphalt py-24 md:py-32">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="tag-label text-hazard mb-10 reveal" data-reveal>FOLLOW THE VIBE — @KRZEE.OFFICIAL</div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="insta-grid">
+                <!-- injected -->
+            </div>
+            <div class="text-center mt-10 reveal" data-reveal>
+                <a href="#" class="btn-hazard magnetic-btn">Follow on Instagram <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. TEAM ==================== -->
+    <section id="team" class="relative bg-concrete text-asphalt py-28 md:py-40">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="tag-label text-hazard mb-14 reveal" data-reveal>THE MAKERS — MEET THE TEAM</div>
+            <div class="grid md:grid-cols-3 gap-6" id="team-grid"><!-- injected --></div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. OUR PROMISE ==================== -->
+    <section id="promise" class="relative bg-asphalt text-concrete py-32 md:py-48 overflow-hidden grain">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] rounded-full pointer-events-none"
+            style="background:radial-gradient(circle, rgba(214,255,74,.06) 0%, transparent 70%); filter:blur(100px);"
+            aria-hidden="true"></div>
+        <div class="max-w-[1200px] mx-auto px-6 text-center relative z-10">
+            <div class="flex justify-center mb-12 reveal" data-reveal>
+                <div class="relative w-[90px] h-[120px] bg-concrete text-asphalt -rotate-6 flex flex-col items-center justify-center shadow-2xl hover:rotate-0 transition-transform duration-500"
+                    style="box-shadow:0 20px 45px rgba(255,75,31,.3);">
+                    <div class="absolute top-3 w-3 h-3 rounded-full border-2 border-asphalt"></div>
+                    <span class="font-display text-lg mt-3">KRZEE</span>
+                    <span class="font-mono text-[6px] tracking-widest">WEAR YOUR IDENTITY</span>
+                </div>
+            </div>
+            <div class="tag-label text-citron mb-10 reveal mx-auto" data-reveal style="display:inline-flex;">OUR PROMISE
+            </div>
+            <p class="font-display text-white text-[7vw] md:text-[3.8rem] leading-[1.12] reveal" data-reveal>
+                Every KRZEE product is designed with passion, manufactured with care, and made to inspire confidence. We
+                don't just create clothing — <span class="text-hazard">we create a style that represents today's
+                    generation.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT / FOOTER ==================== -->
+    <section id="contact" class="relative bg-concrete text-asphalt pt-28 md:pt-40 pb-10">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <div>
+                    <div class="tag-label text-hazard mb-8 reveal" data-reveal>GET IN TOUCH</div>
+                    <h2 class="font-display text-[13vw] md:text-[6rem] leading-[0.92] mb-8 reveal" data-reveal>
+                        Let's<br />Talk</h2>
+                    <p class="text-steel max-w-md mb-10 leading-relaxed text-base reveal" data-reveal>Have questions about your order, sizing, or
+                        products? Our support team is happy to assist you.</p>
+                    <div class="space-y-3 font-mono text-sm reveal" data-reveal>
+                        <a href="mailto:info@krzee.in" data-testid="contact-email"
+                            class="link-sweep block">info@krzee.in</a>
+                        <a href="tel:+917045221282" data-testid="contact-phone" class="link-sweep block mt-2">+91 70452 21282</a>
+                    </div>
+                </div>
+                <form id="contact-form" data-testid="contact-form" class="reveal" data-reveal>
+                    <div class="grid gap-4">
+                        <input required name="name" data-testid="contact-name-input" placeholder="YOUR NAME"
+                            class="bg-transparent border-b border-asphalt/30 py-3 font-mono text-sm tracking-widest uppercase placeholder-steel focus:border-hazard focus:outline-none transition-colors duration-300" />
+                        <input required type="email" name="email" data-testid="contact-email-input"
+                            placeholder="YOUR EMAIL"
+                            class="bg-transparent border-b border-asphalt/30 py-3 font-mono text-sm tracking-widest uppercase placeholder-steel focus:border-hazard focus:outline-none transition-colors duration-300" />
+                        <textarea required name="message" data-testid="contact-message-input" rows="4"
+                            placeholder="YOUR MESSAGE"
+                            class="bg-transparent border-b border-asphalt/30 py-3 font-mono text-sm tracking-widest uppercase placeholder-steel focus:border-hazard focus:outline-none resize-none transition-colors duration-300"></textarea>
+                        <button type="submit" data-testid="contact-submit-btn"
+                            class="btn-hazard mt-3 justify-center magnetic-btn">Send Message <span
+                                aria-hidden="true">→</span></button>
+                        <p id="form-status" data-testid="form-status"
+                            class="font-mono text-xs tracking-widest text-hazard uppercase h-4"></p>
+                    </div>
+                </form>
+            </div>
+            <div id="site-footer"></div>
+        </div>
+    </section>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Core E-commerce Engine -->
+    <script src="krzee-products.js"></script>
+    <script src="krzee-cart.js"></script>
+    <script src="krzee-nav-footer.js"></script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+</script>
+
+    <!-- =============== 3D JACKETS DUAL VIEWER =============== -->
+    <script type="module">
+        import * as THREE from 'three';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        function create3DViewer({ containerId, canvasId, loaderId, modelPath, maxScale = 1.75, cameraZ = 2.6, accentColor = 0xff4b1f }) {
+            const container = document.getElementById(containerId);
+            const canvas = document.getElementById(canvasId);
+            const loaderEl = document.getElementById(loaderId);
+            if (!container || !canvas) return;
+
+            const scene = new THREE.Scene();
+
+            const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(0, 0, cameraZ);
+
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.25;
+
+            const controls = new OrbitControls(camera, canvas);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.enableZoom = false;
+            controls.enablePan = false;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 1.5;
+
+            controls.addEventListener('start', () => {
+                controls.autoRotate = false;
+            });
+
+            const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
+            scene.add(ambientLight);
+
+            const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.2);
+            dirLight1.position.set(5, 5, 5);
+            scene.add(dirLight1);
+
+            const dirLight2 = new THREE.DirectionalLight(accentColor, 1.5);
+            dirLight2.position.set(-5, -2, -3);
+            scene.add(dirLight2);
+
+            const pointLight = new THREE.PointLight(0xd6ff4a, 1.0, 10);
+            pointLight.position.set(0, 3, 2);
+            scene.add(pointLight);
+
+            const loader = new GLTFLoader();
+            loader.load(modelPath, (gltf) => {
+                const model = gltf.scene;
+
+                const pivot = new THREE.Group();
+                scene.add(pivot);
+                pivot.add(model);
+
+                const box = new THREE.Box3().setFromObject(model);
+                const center = box.getCenter(new THREE.Vector3());
+                const size = box.getSize(new THREE.Vector3());
+
+                model.position.set(-center.x, -center.y, -center.z);
+
+                const maxDim = Math.max(size.x, size.y, size.z);
+                if (maxDim > 0) {
+                    const scale = maxScale / maxDim;
+                    pivot.scale.set(scale, scale, scale);
+                }
+
+                if (loaderEl) {
+                    loaderEl.style.opacity = '0';
+                    setTimeout(() => loaderEl.remove(), 500);
+                }
+            }, undefined, (error) => {
+                console.error('Error loading 3D model:', error);
+                if (loaderEl) {
+                    loaderEl.innerHTML = '<span class="text-xs font-mono text-hazard">Failed to load 3D Model</span>';
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        function init3DViewers() {
+            // Left 3D Jacket: Black Sports Jacket with Orange Parts
+            create3DViewer({
+                containerId: 'sports-jacket-container',
+                canvasId: 'sports-jacket-canvas',
+                loaderId: 'sports-jacket-loader',
+                modelPath: 'assets/black_sports_jacket_with_orange_parts_3d_scan.glb',
+                maxScale: 2.15,
+                cameraZ: 2.35,
+                accentColor: 0xd6ff4a
+            });
+
+            // Right 3D Jacket: Fleece Jacket
+            create3DViewer({
+                containerId: 'fleece-jacket-container',
+                canvasId: 'fleece-jacket-canvas',
+                loaderId: 'fleece-jacket-loader',
+                modelPath: 'assets/fleece_jacket.glb',
+                maxScale: 2.15,
+                cameraZ: 2.35,
+                accentColor: 0xff4b1f
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init3DViewers);
+        } else {
+            init3DViewers();
+        }
+    </script>
+    <script src="krzee-products.js">
+    </script>
+    <script src="krzee-cart.js">
+    </script>
+    <script src="krzee-nav-footer.js">
+    </script>
+
+    <!-- =============== ENHANCED APP LOGIC =============== -->
+    <script>
+        (function () {
+            "use strict";
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isMobile = window.innerWidth < 768;
+
+            /* ============ PRELOADER ============ */
+            const preloader = document.getElementById('preloader');
+            const preloaderText = document.getElementById('preloader-text');
+            const preloaderBar = document.getElementById('preloader-bar');
+
+            if (preloaderText && !prefersReduced) {
+                const text = preloaderText.textContent || '';
+                preloaderText.textContent = '';
+                const chars = text.split('');
+                chars.forEach((char, i) => {
+                    const span = document.createElement('span');
+                    span.className = 'char';
+                    span.textContent = char;
+                    span.style.animationDelay = `${i * 0.06}s`;
+                    preloaderText.appendChild(span);
+                });
+                // Animate bar
+                setTimeout(() => {
+                    if (preloaderBar) preloaderBar.style.width = '100%';
+                }, 400);
+                // Hide preloader
+                const totalDelay = chars.length * 60 + 1200;
+                setTimeout(() => {
+                    if (preloader) preloader.classList.add('loaded');
+                    // Remove from DOM after fade
+                    setTimeout(() => {
+                        if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
+                    }, 700);
+                }, totalDelay);
+            } else if (preloader) {
+                // Reduced motion: quick hide
+                setTimeout(() => {
+                    preloader.classList.add('loaded');
+                    setTimeout(() => {
+                        if (preloader && preloader.parentNode) preloader.parentNode.removeChild(preloader);
+                    }, 400);
+                }, 300);
+            }
+
+
+
+
+
+            /* ============ SCRAMBLE TEXT EFFECT ============ */
+            const scrambleEls = document.querySelectorAll('[data-scramble]');
+            scrambleEls.forEach(el => {
+                const original = el.textContent || '';
+                const chars = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                let interval;
+                el.addEventListener('mouseenter', () => {
+                    if (prefersReduced) return;
+                    let iterations = 0;
+                    clearInterval(interval);
+                    interval = setInterval(() => {
+                        el.textContent = original.split('').map((c, i) => {
+                            if (i < iterations) return original[i];
+                            return chars[Math.floor(Math.random() * chars.length)];
+                        }).join('');
+                        iterations += 0.6;
+                        if (iterations >= original.length) {
+                            clearInterval(interval);
+                            el.textContent = original;
+                        }
+                    }, 40);
+                });
+                el.addEventListener('mouseleave', () => {
+                    clearInterval(interval);
+                    el.textContent = original;
+                });
+            });
+
+            /* ============ IMAGE REVEAL ON SCROLL ============ */
+            const imgRevealWraps = document.querySelectorAll('.img-reveal-wrap');
+            if (imgRevealWraps.length && !prefersReduced) {
+                const imgRevealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('revealed');
+                            imgRevealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.25 });
+                imgRevealWraps.forEach(wrap => imgRevealObserver.observe(wrap));
+            } else {
+                imgRevealWraps.forEach(wrap => wrap.classList.add('revealed'));
+            }
+
+            /* ============ COUNTER ANIMATION ============ */
+            const counterDigits = document.querySelectorAll('.counter-digit[data-count]');
+            if (counterDigits.length && !prefersReduced) {
+                const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            const target = parseInt(el.getAttribute('data-count'));
+                            const suffix = el.getAttribute('data-suffix') || '';
+                            const duration = 2000;
+                            const startTime = performance.now();
+
+                            function updateCounter(now) {
+                                const elapsed = now - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                const current = Math.round(eased * target);
+                                el.textContent = current + suffix;
+                                if (progress < 1) {
+                                    requestAnimationFrame(updateCounter);
+                                }
+                            }
+                            requestAnimationFrame(updateCounter);
+                            counterObserver.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                counterDigits.forEach(el => counterObserver.observe(el));
+            } else {
+                counterDigits.forEach(el => {
+                    const target = parseInt(el.getAttribute('data-count'));
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    el.textContent = target + suffix;
+                });
+            }
+
+            /* ============ INSTA GALLERY ============ */
+            const instaGrid = document.getElementById('insta-grid');
+            if (instaGrid) {
+                const instaImages = [
+                    {
+                        src: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?q=80&w=400&auto=format&fit=crop',
+                        alt: 'KRZEE Look 1'
+                    },
+                    {
+                        src: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=400&auto=format&fit=crop',
+                        alt: 'KRZEE Look 2'
+                    },
+                    {
+                        src: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=400&auto=format&fit=crop',
+                        alt: 'KRZEE Look 3'
+                    },
+                    {
+                        src: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=400&auto=format&fit=crop',
+                        alt: 'KRZEE Look 4'
+                    },
+                ];
+                instaImages.forEach((img, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'insta-card reveal aspect-square bg-asphalt';
+                    card.setAttribute('data-reveal', '');
+                    card.innerHTML = `
+                    <img src="${img.src}" alt="${img.alt}" class="w-full h-full object-cover" loading="lazy" />
+                    <div class="insta-overlay">
+                      <span class="font-display text-3xl text-white">♥</span>
+                    </div>`;
+                    instaGrid.appendChild(card);
+                });
+            }
+
+            /* ---------- Feature detect: WebGL ---------- */
+            function webglOK() {
+                try {
+                    const c = document.createElement('canvas');
+                    return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext(
+                        'experimental-webgl')));
+                } catch (e) { return false; }
+            }
+            const use3D = webglOK() && !prefersReduced && !isMobile;
+            window.__KRZEE_USE_3D__ = use3D;
+
+            if (!use3D) {
+                const tc = document.getElementById('three-canvas');
+                if (tc) tc.style.display = 'none';
+            }
+
+
+
+            /* ---------- Hero mouse-follow spotlight ---------- */
+            const heroSpotlight = document.getElementById('hero-spotlight');
+            const heroSection = document.getElementById('hero');
+            if (heroSpotlight && heroSection && !isMobile && !prefersReduced) {
+                heroSection.addEventListener('mousemove', (e) => {
+                    const rect = heroSection.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    heroSpotlight.style.setProperty('--sx', x + '%');
+                    heroSpotlight.style.setProperty('--sy', y + '%');
+                });
+            }
+
+            /* ---------- Fallback tag flip ---------- */
+            const fallbackTag = document.getElementById('fallback-tag');
+            if (fallbackTag) {
+                fallbackTag.addEventListener('click', function () {
+                    const inner = fallbackTag.querySelector('.card-inner');
+                    if (inner) inner.classList.toggle('flipped');
+                });
+            }
+
+            /* ---------- Collections Grid ---------- */
+            const grid = document.getElementById('collections-grid');
+            if (grid && window.products) {
+                const landingProducts = window.products.slice(0, 5);
+                landingProducts.forEach((p, i) => {
+                    const el = document.createElement('article');
+                    el.className =
+                        'col-card reveal tilt-card group relative bg-asphalt text-concrete p-7 flex flex-col justify-between min-h-[500px] overflow-hidden border border-white/10 hover:border-citron/30 transition-all duration-300 hover-glow';
+                    el.setAttribute('data-reveal-card', '');
+                    el.setAttribute('data-testid', 'collection-card-' + i);
+                    el.innerHTML = `
+                  <div class="absolute top-5 right-5 w-3.5 h-3.5 rounded-full border border-steel/50 z-20"></div>
+                  <a href="product.html?id=${p.id}" class="block cursor-pointer flex-1 flex flex-col justify-start z-10 tilt-card-inner">
+                    <div class="relative w-full h-56 mb-5 overflow-hidden bg-zinc-950/80 border border-white/5 flex items-center justify-center rounded img-reveal-wrap">
+                      <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-asphalt via-transparent to-transparent opacity-85"></div>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 mb-2">
+                      <h3 class="font-display text-3xl leading-none group-hover:text-hazard transition-colors">${p.title}</h3>
+                      <span class="font-mono text-lg font-bold text-white shrink-0">₹${p.price}</span>
+                    </div>
+                    <p class="text-concrete/60 text-xs leading-relaxed mb-4">${p.shortDesc}</p>
+                  </a>
+                  <div class="mb-4 relative z-20">
+                    <span class="font-mono text-[9px] tracking-wider text-steel block mb-2">SELECT SIZE</span>
+                    <div class="flex gap-2 size-container" id="size-container-${p.id}">
+                      ${p.sizes.map(s => `<button class="size-btn border border-steel/40 text-[10px] font-mono w-7 h-7 flex items-center justify-center hover:border-citron hover:text-citron transition-colors bg-transparent text-white focus:outline-none" data-size="${s}">${s}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-3 z-20">
+                    <button class="add-to-cart-btn w-full bg-hazard text-white py-2.5 font-mono text-[10px] font-bold tracking-widest uppercase hover:bg-citron hover:text-asphalt transition-colors focus:outline-none magnetic-btn" data-product="${p.id}">Add to Cart</button>
+                    <span class="font-mono text-[11px] tracking-[.18em] uppercase block" style="color: var(--citron)">${p.tag}</span>
+                  </div>
+                  <span class="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 bg-hazard"></span>`;
+
+                    // Size selector
+                    el.querySelectorAll('.size-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            el.querySelectorAll('.size-btn').forEach(b => b.classList
+                                .remove('active'));
+                            btn.classList.add('active');
+                            const container = el.querySelector('.size-container');
+                            container.classList.remove('shake');
+                            el.querySelectorAll('.size-btn').forEach(b => b.classList
+                                .remove('border-error'));
+                        });
+                    });
+
+                    // Add to Cart
+                    el.querySelector('.add-to-cart-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const activeSizeBtn = el.querySelector('.size-btn.active');
+                        if (!activeSizeBtn) {
+                            const container = el.querySelector('.size-container');
+                            container.classList.add('shake');
+                            el.querySelectorAll('.size-btn').forEach(b => b.classList.add(
+                                'border-error'));
+                            setTimeout(() => { container.classList.remove('shake'); }, 500);
+                            return;
+                        }
+                        const size = activeSizeBtn.getAttribute('data-size');
+                        window.addToCart(p.id, size, p.colorways[0].name, p.colorways[0].hex);
+                    });
+
+                    // 3D tilt effect
+                    if (!prefersReduced && !isMobile) {
+                        el.addEventListener('mousemove', (e) => {
+                            const rect = el.getBoundingClientRect();
+                            const x = e.clientX - rect.left;
+                            const y = e.clientY - rect.top;
+                            const centerX = rect.width / 2;
+                            const centerY = rect.height / 2;
+                            const rotateX = ((y - centerY) / centerY) * -8;
+                            const rotateY = ((x - centerX) / centerX) * 8;
+                            el.style.transform =
+                                `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02,1.02,1.02)`;
+                        });
+                        el.addEventListener('mouseleave', () => {
+                            el.style.transform =
+                                'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+                            el.style.transition = 'transform 0.5s cubic-bezier(0.25,0.8,0.25,1)';
+                        });
+                        el.addEventListener('mouseenter', () => {
+                            el.style.transition = 'transform 0.1s ease-out';
+                        });
+                    }
+
+                    grid.appendChild(el);
+                });
+            }
+
+            /* ---------- Care label list ---------- */
+            const care = ['Premium branded fabrics', 'Vibrant and exclusive Gen Z-inspired designs',
+                'Comfortable fits for everyday wear', 'High-quality printing and finishing',
+                'Designed and manufactured with precision', 'Proudly Made in India'
+            ];
+            const careList = document.getElementById('care-list');
+            if (careList) {
+                care.forEach((line, i) => {
+                    const row = document.createElement('div');
+                    row.className =
+                        'reveal flex items-center gap-6 px-6 py-6 group hover:bg-white/[0.03] transition-colors';
+                    row.setAttribute('data-reveal', '');
+                    row.setAttribute('data-testid', 'care-line-' + i);
+                    row.innerHTML = `
+                  <span class="font-mono text-hazard text-sm w-10 shrink-0">0${i + 1}</span>
+                  <span class="w-8 h-8 shrink-0 border border-citron rounded-full flex items-center justify-center text-citron group-hover:bg-citron group-hover:text-asphalt transition-colors">✓</span>
+                  <span class="font-display text-2xl md:text-4xl text-concrete group-hover:translate-x-2 transition-transform">${line}</span>`;
+                    careList.appendChild(row);
+                });
+            }
+
+            /* ---------- Team ---------- */
+            const team = [
+                {
+                    name: 'Rohit', role: 'Business Development & Marketing Specialist',
+                    bio: 'Driving brand growth, customer relationships, and innovative marketing strategies.',
+                    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop'
+                },
+                {
+                    name: 'Sumit', role: 'Design & Production Specialist',
+                    bio: 'Creating fresh designs while ensuring exceptional production quality.',
+                    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop'
+                },
+                {
+                    name: 'Shailesh', role: 'Production Specialist',
+                    bio: 'Focused on maintaining premium craftsmanship and delivering products with consistent quality.',
+                    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&auto=format&fit=crop'
+                },
+            ];
+            const teamGrid = document.getElementById('team-grid');
+            if (teamGrid) {
+                team.forEach((m, i) => {
+                    const el = document.createElement('article');
+                    el.className =
+                        'reveal bg-asphalt text-concrete p-8 flex flex-col items-start group border border-white/10 transition-all duration-300 hover:border-hazard/30 hover-glow tilt-card';
+                    el.setAttribute('data-reveal', '');
+                    el.setAttribute('data-testid', 'team-card-' + i);
+                    el.innerHTML = `
+                  <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-hazard to-citron p-[2px] mb-6 overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                    <img src="${m.image}" alt="${m.name}" class="w-full h-full rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" loading="lazy" />
+                  </div>
+                  <h3 class="font-display text-4xl leading-none mb-2">${m.name}</h3>
+                  <span class="font-mono text-[10px] tracking-widest uppercase text-citron mb-4">${m.role}</span>
+                  <p class="text-concrete/60 text-sm leading-relaxed">${m.bio}</p>`;
+                    // tilt
+                    if (!prefersReduced && !isMobile) {
+                        el.addEventListener('mousemove', (e) => {
+                            const rect = el.getBoundingClientRect();
+                            const x = e.clientX - rect.left;
+                            const y = e.clientY - rect.top;
+                            const rx = ((y - rect.height / 2) / (rect.height / 2)) * -6;
+                            const ry = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+                            el.style.transform =
+                                `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+                        });
+                        el.addEventListener('mouseleave', () => {
+                            el.style.transform = 'perspective(800px) rotateX(0) rotateY(0)';
+                            el.style.transition = 'transform 0.5s ease';
+                        });
+                        el.addEventListener('mouseenter', () => {
+                            el.style.transition = 'transform 0.1s ease-out';
+                        });
+                    }
+                    teamGrid.appendChild(el);
+                });
+            }
+
+            /* ---------- Contact form ---------- */
+            const form = document.getElementById('contact-form');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const fd = new FormData(form);
+                    const name = fd.get('name');
+                    const email = fd.get('email');
+                    const msg = fd.get('message');
+                    const mailtoBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}`;
+                    const subject = `KRZEE enquiry from ${name}`;
+                    window.location.href =
+                        `mailto:info@krzee.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoBody)}`;
+                    const statusEl = document.getElementById('form-status');
+                    if (statusEl) statusEl.textContent = 'Opening your mail app…';
+                    form.reset();
+                });
+            }
+
+            /* ---------- GSAP + Reveals ---------- */
+            window.addEventListener('load', function () {
+                if (window.gsap && window.ScrollTrigger) { gsap.registerPlugin(ScrollTrigger); }
+
+                document.querySelectorAll('a[href^="#"]').forEach(a => {
+                    a.addEventListener('click', ev => {
+                        const id = a.getAttribute('href');
+                        if (id.length < 2) return;
+                        const t = document.querySelector(id);
+                        if (!t) return;
+                        ev.preventDefault();
+                        t.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+                    });
+                });
+
+                if (!window.gsap) return;
+
+                // Hero line reveal
+                gsap.set('[data-hero-line]', { yPercent: 110 });
+                gsap.to('[data-hero-line]', {
+                    yPercent: 0, duration: 1.2, ease: 'power4.out', stagger: 0.12,
+                    delay: 0.4
+                });
+
+                // Generic reveals
+                const revealEls = gsap.utils.toArray('[data-reveal]');
+                revealEls.forEach(el => {
+                    gsap.fromTo(el, { opacity: 0, y: 44 }, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.85,
+                        ease: 'power3.out',
+                        scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+                    });
+                });
+
+                // Parallax
+                if (!prefersReduced) {
+                    gsap.utils.toArray('[data-parallax-speed]').forEach(img => {
+                        const speed = parseFloat(img.getAttribute('data-parallax-speed')) || 10;
+                        gsap.fromTo(img, { yPercent: -speed }, {
+                            yPercent: speed,
+                            ease: 'none',
+                            scrollTrigger: {
+                                trigger: img.parentElement,
+                                start: 'top bottom',
+                                end: 'bottom top',
+                                scrub: true
+                            }
+                        });
+                    });
+                }
+
+                // Click to rotate 360
+                gsap.utils.toArray('[data-parallax-speed]').forEach(img => {
+                    img.addEventListener('click', () => {
+                        gsap.to(img, {
+                            rotation: '+=360',
+                            duration: 1.2,
+                            ease: 'power2.inOut'
+                        });
+                    });
+                });
+
+                // Collection cards batch
+                if (window.ScrollTrigger) {
+                    ScrollTrigger.batch('[data-reveal-card]', {
+                        start: 'top 88%',
+                        once: true,
+                        onEnter: batch => gsap.fromTo(batch, {
+                            opacity: 0, rotateX: -70,
+                            y: 50
+                        }, {
+                            opacity: 1,
+                            rotateX: 0,
+                            y: 0,
+                            duration: 0.85,
+                            ease: 'power3.out',
+                            stagger: 0.12,
+                            transformOrigin: 'top center'
+                        })
+                    });
+                }
+
+                // Marquee loop
+                if (!prefersReduced) {
+                    const marqueeEl = document.getElementById('marquee');
+                    if (marqueeEl) {
+                        const totalWidth = marqueeEl.scrollWidth / 2;
+                        gsap.to(marqueeEl, {
+                            x: -totalWidth,
+                            repeat: -1,
+                            duration: 25,
+                            ease: 'none'
+                        });
+                    }
+                }
+
+                if (window.ScrollTrigger) ScrollTrigger.refresh();
+            });
+
+        })();
+    </script>
+
+    <!-- =============== THREE.JS HERO (enhanced module) =============== -->
+    <script type="module">
+        const canvas = document.getElementById('three-canvas');
+        if (canvas && window.__KRZEE_USE_3D__) {
+            if (document.fonts) { await document.fonts.ready; }
+            const THREE = await import('three');
+            const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+            const { gsap } = window;
+            const hero = document.getElementById('hero');
+
+            const scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2('#121212', 0.00035);
+
+            const camera = new THREE.PerspectiveCamera(38, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+            camera.position.set(0, 0, 7);
+
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            renderer.setClearColor(0x000000, 0);
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.2;
+
+            /* ---- Lighting ---- */
+            scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+            const key = new THREE.DirectionalLight(0xffffff, 1.6);
+            key.position.set(4, 6, 6);
+            key.castShadow = true;
+            scene.add(key);
+            const fill = new THREE.DirectionalLight(0xF3F1EA, 0.5);
+            fill.position.set(-5, 2, 4);
+            scene.add(fill);
+            const rim = new THREE.DirectionalLight(0xFF4B1F, 2.8);
+            rim.position.set(-3, 1, -5);
+            scene.add(rim);
+            const rimBack = new THREE.PointLight(0xFF4B1F, 7, 22);
+            rimBack.position.set(0, 1, -3);
+            scene.add(rimBack);
+            const citronKicker = new THREE.PointLight(0xD6FF4A, 4, 16);
+            citronKicker.position.set(3, 1, -3);
+            scene.add(citronKicker);
+
+
+
+            /* ---- Drifting background fog ---- */
+            const fogGroup = new THREE.Group();
+            scene.add(fogGroup);
+            const fogGeo = new THREE.SphereGeometry(3.5, 8, 8);
+            const fogColors = [0x121212, 0x161616];
+            for (let i = 0; i < 6; i++) {
+                const fogMat = new THREE.MeshBasicMaterial({
+                    color: fogColors[Math.floor(Math.random() * fogColors.length)],
+                    transparent: true,
+                    opacity: 0.12,
+                    depthWrite: false
+                });
+                const fogMesh = new THREE.Mesh(fogGeo, fogMat);
+                const fx = (i - 2.5) * 3.5;
+                const fy = (Math.random() - 0.5) * 3;
+                const fz = -4.0 - Math.random() * 2;
+                fogMesh.position.set(fx, fy, fz);
+                fogMesh.userData = {
+                    baseX: fx,
+                    baseY: fy,
+                    baseZ: fz
+                };
+                fogGroup.add(fogMesh);
+            }
+
+            /* ---- Hanging tag ---- */
+            const tagGroup = new THREE.Group();
+            const pivot = new THREE.Group();
+            // Don't add pivot to the scene to remove the hanging tag and show background clearly
+            // scene.add(pivot);
+            pivot.add(tagGroup);
+            pivot.position.y = 2.6;
+
+            function faceTexture(front) {
+                const c = document.createElement('canvas');
+                c.width = 512;
+                c.height = 700;
+                const x = c.getContext('2d');
+                x.fillStyle = '#F3F1EA';
+                x.fillRect(0, 0, 512, 700);
+                x.strokeStyle = '#121212';
+                x.lineWidth = 6;
+                x.strokeRect(24, 24, 464, 652);
+                x.fillStyle = '#121212';
+                x.beginPath();
+                x.arc(256, 90, 26, 0, Math.PI * 2);
+                x.fill();
+                x.fillStyle = '#F3F1EA';
+                x.beginPath();
+                x.arc(256, 90, 16, 0, Math.PI * 2);
+                x.fill();
+                if (front) {
+                    x.fillStyle = '#121212';
+                    x.textAlign = 'center';
+                    x.font = '900 150px Anton, sans-serif';
+                    x.fillText('KRZEE', 256, 320);
+                    x.fillStyle = '#FF4B1F';
+                    x.fillRect(120, 360, 272, 10);
+                    x.fillStyle = '#121212';
+                    x.font = '30px "Space Mono", monospace';
+                    x.fillText('WEAR YOUR IDENTITY', 256, 430);
+                    x.fillStyle = '#6B6D70';
+                    x.font = '24px "Space Mono", monospace';
+                    x.fillText('EST. 2023 — MUMBAI', 256, 600);
+                } else {
+                    x.fillStyle = '#121212';
+                    const g = 14,
+                        s = 22,
+                        ox = 256 - (g * s) / 2,
+                        oy = 200;
+                    for (let i = 0; i < g; i++)
+                        for (let j = 0; j < g; j++) {
+                            if (Math.random() > 0.5) x.fillRect(ox + i * s, oy + j * s, s,
+                                s);
+                        }
+
+                    function finder(px, py) {
+                        x.fillRect(px, py, s * 3, s * 3);
+                        x.fillStyle = '#F3F1EA';
+                        x.fillRect(px + 4, py + 4, s * 3 - 8, s * 3 - 8);
+                        x.fillStyle = '#121212';
+                        x.fillRect(px + s, py + s, s, s);
+                    }
+                    finder(ox, oy);
+                    finder(ox + (g - 3) * s, oy);
+                    finder(ox, oy + (g - 3) * s);
+                    x.fillStyle = '#FF4B1F';
+                    x.font = '28px "Space Mono", monospace';
+                    x.textAlign = 'center';
+                    x.fillText('SCAN — SHOP THE DROP', 256, 560);
+                }
+                const t = new THREE.CanvasTexture(c);
+                t.anisotropy = 4;
+                return t;
+            }
+
+            const tagGeo = new RoundedBoxGeometry(2.2, 3, 0.12, 6, 0.14);
+            const matFront = new THREE.MeshStandardMaterial({ map: faceTexture(true), roughness: 0.6, metalness: 0.05 });
+            const matBack = new THREE.MeshStandardMaterial({ map: faceTexture(false), roughness: 0.6, metalness: 0.05 });
+            const matEdge = new THREE.MeshStandardMaterial({ color: 0xF3F1EA, roughness: 0.7 });
+            const tagMesh = new THREE.Mesh(tagGeo, [matEdge, matEdge, matEdge, matEdge, matFront, matBack]);
+            tagMesh.castShadow = true;
+            tagMesh.receiveShadow = true;
+            tagGroup.add(tagMesh);
+            tagGroup.position.y = -1.6;
+
+            const hole = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.04, 16, 40), new THREE.MeshStandardMaterial({
+                color: 0x121212,
+                roughness: 0.4, metalness: 0.6
+            }));
+            hole.position.set(0, 1.25, 0);
+            tagGroup.add(hole);
+            const string = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.7, 8), new THREE.MeshStandardMaterial({
+                color: 0x6B6D70,
+                roughness: 0.9
+            }));
+            string.position.y = -0.8;
+            pivot.add(string);
+
+            /* ---- Garment materials ---- */
+            const garmentMaterials = [];
+
+            function createGarmentMaterial(colorHex, opacityVal, roughnessVal) {
+                const mat = new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(colorHex),
+                    roughness: roughnessVal,
+                    metalness: 0.1,
+                    transparent: true,
+                    opacity: opacityVal,
+                    side: THREE.DoubleSide,
+                });
+                mat.userData = { uTime: { value: 0 } };
+                mat.onBeforeCompile = (shader) => {
+                    shader.uniforms.uTime = mat.userData.uTime;
+                    shader.vertexShader = `
+              uniform float uTime;
+            ` + shader.vertexShader;
+                    shader.vertexShader = shader.vertexShader.replace(
+                        '#include <begin_vertex>',
+                        `
+              #include <begin_vertex>
+              vec4 worldPos = modelMatrix * vec4(position, 1.0);
+              float wave = sin(worldPos.x * 2.5 + uTime) * 0.18 + cos(worldPos.y * 3.0 + uTime * 0.8) * 0.12;
+              transformed.z += wave;
+              `
+                    );
+                };
+                garmentMaterials.push(mat);
+                return mat;
+            }
+
+            function createHoodieGroup(material) {
+                const group = new THREE.Group();
+                const torsoGeo = new THREE.CylinderGeometry(0.5, 0.55, 1.4, 16, 16);
+                const pos = torsoGeo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    const x = pos.getX(i),
+                        y = pos.getY(i),
+                        z = pos.getZ(i);
+                    let nz = z * 0.45;
+                    nz += Math.sin(y * 6.0) * 0.06 + Math.cos(x * 5.0 + y * 3.0) * 0.03;
+                    const flare = (1.0 - (y + 0.7) / 1.4) * 0.08;
+                    pos.setXYZ(i, x * (1.0 + flare), y, nz);
+                }
+                torsoGeo.computeVertexNormals();
+                const torso = new THREE.Mesh(torsoGeo, material);
+                torso.castShadow = true;
+                torso.receiveShadow = true;
+                group.add(torso);
+                const hoodGeo = new THREE.SphereGeometry(0.35, 12, 12);
+                const hPos = hoodGeo.attributes.position;
+                for (let i = 0; i < hPos.count; i++) {
+                    hPos.setXYZ(i, hPos.getX(i) * 0.9, hPos.getY(i) * 1.1, hPos.getZ(i) *
+                        0.7);
+                }
+                hoodGeo.computeVertexNormals();
+                const hood = new THREE.Mesh(hoodGeo, material);
+                hood.position.set(0, 0.75, -0.15);
+                hood.rotation.x = -0.3;
+                hood.castShadow = true;
+                hood.receiveShadow = true;
+                group.add(hood);
+                [-0.55, 0.55].forEach(side => {
+                    const sleeveGeo = new THREE.CylinderGeometry(0.13, 0.09, 1.2, 12, 12);
+                    const slPos = sleeveGeo.attributes.position;
+                    for (let i = 0; i < slPos.count; i++) {
+                        slPos.setXYZ(i, slPos.getX(i) + Math.sin(slPos.getY(i) * 7.0) * 0.03, slPos.getY(i), slPos
+                            .getZ(i) * 0.6);
+                    }
+                    sleeveGeo.computeVertexNormals();
+                    const sleeve = new THREE.Mesh(sleeveGeo, material);
+                    sleeve.position.set(side, 0.1, 0.0);
+                    sleeve.rotation.z = side > 0 ? -0.12 : 0.12;
+                    sleeve.castShadow = true;
+                    sleeve.receiveShadow = true;
+                    group.add(sleeve);
+                });
+                return group;
+            }
+
+            function createTeeGroup(material) {
+                const group = new THREE.Group();
+                const torsoGeo = new THREE.CylinderGeometry(0.48, 0.52, 1.3, 16, 16);
+                const pos = torsoGeo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    pos.setXYZ(i, pos.getX(i), pos.getY(i), pos.getZ(i) * 0.4 + Math.sin(pos.getY(i) * 5.0 + pos.getX(i) *
+                        2.0) * 0.05 + Math.cos(pos.getY(i) * 8.0) * 0.02);
+                }
+                torsoGeo.computeVertexNormals();
+                const torso = new THREE.Mesh(torsoGeo, material);
+                torso.castShadow = true;
+                torso.receiveShadow = true;
+                group.add(torso);
+                [-0.52, 0.52].forEach(side => {
+                    const sleeveGeo = new THREE.CylinderGeometry(0.14, 0.12, 0.4, 12, 6);
+                    const slPos = sleeveGeo.attributes.position;
+                    for (let i = 0; i < slPos.count; i++) slPos.setXYZ(i, slPos.getX(i), slPos.getY(i), slPos.getZ(
+                        i) * 0.5);
+                    sleeveGeo.computeVertexNormals();
+                    const sleeve = new THREE.Mesh(sleeveGeo, material);
+                    sleeve.position.set(side, 0.42, 0.0);
+                    sleeve.rotation.z = side > 0 ? -0.25 : 0.25;
+                    sleeve.castShadow = true;
+                    sleeve.receiveShadow = true;
+                    group.add(sleeve);
+                });
+                return group;
+            }
+
+            const hoodieMat = createGarmentMaterial('#FF4B1F', 0.4, 0.25);
+            const teeMat = createGarmentMaterial('#D6FF4A', 0.35, 0.25);
+            const hoodieMesh = createHoodieGroup(hoodieMat);
+            hoodieMesh.position.set(-2.4, 0.4, -2.8);
+            hoodieMesh.rotation.set(0.1, 0.2, 0.15);
+            hoodieMesh.scale.set(0.85, 0.85, 0.85);
+            scene.add(hoodieMesh);
+            const teeMesh = createTeeGroup(teeMat);
+            teeMesh.position.set(2.5, 0.1, -3.2);
+            teeMesh.rotation.set(0.1, -0.2, -0.15);
+            teeMesh.scale.set(0.85, 0.85, 0.85);
+            scene.add(teeMesh);
+
+            const ribbonMat = createGarmentMaterial('#D6FF4A', 0.4, 0.25);
+            const ribbonGeo = new THREE.PlaneGeometry(2.2, 0.22, 20, 2);
+            const ribbonPos = ribbonGeo.attributes.position;
+            for (let i = 0; i < ribbonPos.count; i++) {
+                ribbonPos.setZ(i, Math.sin(ribbonPos.getX(i) * 1.5) * 0.25 + ribbonPos
+                    .getY(i) * ribbonPos.getX(i) * 0.1);
+            }
+            ribbonGeo.computeVertexNormals();
+            const ribbonMesh = new THREE.Mesh(ribbonGeo, ribbonMat);
+            ribbonMesh.position.set(0, -1.2, -1.5);
+            scene.add(ribbonMesh);
+
+            /* ---- Interaction ---- */
+            let targetTiltX = 0,
+                targetTiltY = 0,
+                flipping = false;
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                window.addEventListener('pointermove', (e) => {
+                    targetTiltY = ((e.clientX / window.innerWidth) * 2 - 1) * 0.14;
+                    targetTiltX = ((e.clientY / window.innerHeight) * 2 - 1) * 0.10;
+                });
+            }
+
+            function doFlip() {
+                if (flipping || !gsap) return;
+                flipping = true;
+                gsap.to(tagMesh.rotation, {
+                    y: tagMesh.rotation.y + Math.PI,
+                    duration: 1.2,
+                    ease: 'power3.inOut',
+                    onComplete: () => { flipping = false; }
+                });
+            }
+            canvas.addEventListener('click', doFlip);
+            canvas.setAttribute('tabindex', '0');
+            canvas.setAttribute('role', 'button');
+            canvas.setAttribute('aria-label', 'KRZEE tag — activate to flip');
+            canvas.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    doFlip();
+                }
+            });
+
+            if (gsap && window.ScrollTrigger) {
+                gsap.to(camera.position, {
+                    z: 10,
+                    y: 0.6,
+                    scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1 },
+                    onUpdate: () => camera.lookAt(0, 0.4, 0)
+                });
+            }
+
+            function resize() {
+                const w = canvas.clientWidth,
+                    h = canvas.clientHeight;
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const clock = new THREE.Clock();
+            let running = true;
+            const io = new IntersectionObserver((entries) => { running = entries[0].isIntersecting; if (running) loop(); }, {
+                threshold: 0.01
+            });
+            io.observe(hero);
+
+            let rafId;
+
+            function loop() {
+                if (!running) { cancelAnimationFrame(rafId); return; }
+                rafId = requestAnimationFrame(loop);
+                const t = clock.getElapsedTime();
+
+                // Seamless 8-second loop angle
+                const angle = t * (Math.PI * 2 / 8.0);
+
+                pivot.rotation.z = Math.sin(angle) * 0.08;
+                tagGroup.rotation.x += (targetTiltX - tagGroup.rotation.x) * 0.06;
+                tagGroup.rotation.y += (targetTiltY - tagGroup.rotation.y) * 0.06;
+
+                // Camera slow drift for parallax depth (seamless 8-second loop)
+                camera.position.x = Math.sin(angle) * 0.12;
+                camera.lookAt(0, 0.4, 0);
+
+                // Make shader wave displacements seamless in 8-second loop
+                garmentMaterials.forEach(m => { m.userData.uTime.value = angle; });
+
+                // Ribbon seamless loop
+                ribbonMesh.position.x = Math.sin(angle) * 0.7;
+                ribbonMesh.position.y = -1.2 + Math.cos(angle * 2.0) * 0.12;
+                ribbonMesh.rotation.z = Math.sin(angle) * 0.15;
+                ribbonMesh.rotation.y = Math.sin(angle) * 0.5;
+
+                // Warm light source pulsing (breathing effect)
+                rimBack.intensity = 7.0 + Math.sin(angle) * 1.2;
+                rim.intensity = 2.8 + Math.cos(angle) * 0.5;
+
+                // Animate fog drifting left to right
+                fogGroup.children.forEach(f => {
+                    f.position.x = f.userData.baseX + Math.sin(angle) * 1.2;
+                });
+
+
+                renderer.render(scene, camera);
+            }
+            loop();
+            console.log('🔥 KRZEE 3D hero enhanced & initialised');
+        }
+
+        // Initialize Native Scroll UI
+        (function() {
+            const progressEl = document.getElementById('scroll-progress');
+            const scrollTopBtn = document.getElementById('scroll-to-top');
+
+            function handleScrollState() {
+                const scrollY = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (docHeight > 0 && progressEl) {
+                    const progressPct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+                    progressEl.style.width = `${progressPct}%`;
+                }
+                if (scrollTopBtn) {
+                    if (scrollY > 300) {
+                        scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    } else {
+                        scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', handleScrollState, { passive: true });
+
+            if (scrollTopBtn) {
+                scrollTopBtn.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        })();
+    </script>
+
+    <!-- Scroll To Top Button -->
+    <button id="scroll-to-top" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 w-11 h-11 bg-asphalt/90 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-concrete hover:text-citron hover:border-citron hover:shadow-[0_0_15px_rgba(214,255,74,0.3)] opacity-0 pointer-events-none translate-y-4 transition-all duration-300 group">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-y-0.5">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+</body>
+
+</html>

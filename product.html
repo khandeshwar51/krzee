@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRZEE — PRODUCT SPECIFICATIONS</title>
+    <meta name="description" content="View details of premium streetwear designs from KRZEE. Heavyweight cotton, tailored cuts, and technical styling specifications.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind for utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        asphalt: '#121212',
+                        concrete: '#F3F1EA',
+                        hazard: '#FF4B1F',
+                        citron: '#D6FF4A',
+                        steel: '#6B6D70',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="krzee-shared.css">
+</head>
+
+<body class="bg-asphalt text-concrete font-body antialiased grain">
+
+    <!-- Scroll Reading Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-hazard via-citron to-hazard z-[100] w-0 transition-all duration-75"></div>
+
+    <!-- Nav Container -->
+    <div id="site-nav"></div>
+
+    <!-- Main Container -->
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-16 sm:pb-24 relative z-10">
+        
+        <!-- 404 Tag State Container -->
+        <div id="not-found-state" class="hidden py-24 sm:py-32 text-center max-w-lg mx-auto border-2 border-dashed border-concrete/20 bg-black/30 p-6 sm:p-8 reveal" data-reveal>
+            <div class="tag-label text-hazard mb-6">SPECIFICATION ERROR</div>
+            <h1 class="font-display text-white text-5xl sm:text-6xl md:text-8xl leading-none mb-4">404</h1>
+            <p class="font-mono text-xs text-steel uppercase tracking-widest mb-8">TAG NOT FOUND OR PRODUCT DELETED FROM DATABASE INDEX.</p>
+            <a href="shop.html" class="btn-hazard inline-flex justify-center text-xs sm:text-sm">RETURN TO SHOP &rarr;</a>
+        </div>
+
+        <!-- Product Details Container -->
+        <div id="product-detail-content" class="hidden">
+            <!-- Breadcrumbs -->
+            <div class="mb-6 sm:mb-10 font-mono text-[9px] sm:text-[10px] tracking-widest uppercase text-steel flex flex-wrap items-center gap-1.5 sm:gap-2 reveal" data-reveal>
+                <a href="index.html" class="hover:text-white transition-colors">HOME</a>
+                <span>/</span>
+                <a href="shop.html" class="hover:text-white transition-colors">SHOP</a>
+                <span>/</span>
+                <span id="breadcrumb-category" class="hover:text-white transition-colors">CATEGORY</span>
+                <span>/</span>
+                <span id="breadcrumb-title" class="text-white">PRODUCT TITLE</span>
+            </div>
+
+            <!-- Two-Column Display -->
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-20 mb-16 sm:mb-20">
+                <!-- Left: Swatch Gallery & Large SVG -->
+                <div class="flex flex-col items-center justify-center p-4 sm:p-8 bg-white/[0.02] border border-white/5 rounded-lg relative min-h-[300px] sm:min-h-[380px] md:min-h-[480px] md:sticky md:top-28 self-start">
+                    <button id="product-wishlist-btn" class="wishlist-btn absolute top-4 left-4 sm:top-6 sm:left-6 text-steel hover:text-hazard transition-colors p-1" aria-label="Toggle Wishlist">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" class="heart-icon">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <div class="absolute top-4 right-4 sm:top-6 sm:right-6 font-mono text-[8px] text-steel tracking-widest select-none">3D WIREFRAME MODEL</div>
+                    
+                    <!-- Large Dynamic SVG Container -->
+                    <div id="large-svg-container" class="w-56 h-56 sm:w-72 sm:h-72 md:w-96 md:h-96 max-w-full mb-6 sm:mb-10 transition-transform duration-500 hover:scale-[1.02] flex items-center justify-center">
+                        <!-- SVG / Image injected -->
+                    </div>
+
+                    <!-- Colorways Swatches -->
+                    <div class="w-full border-t border-white/5 pt-4 sm:pt-6 flex flex-col items-center gap-2.5 sm:gap-3">
+                        <span class="font-mono text-[9px] tracking-wider text-steel uppercase">SELECT COLORWAY</span>
+                        <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" id="color-swatches">
+                            <!-- color chips -->
+                        </div>
+                        <span class="font-mono text-[10px] text-concrete tracking-wide uppercase font-bold" id="color-name-display">COLORWAY</span>
+                    </div>
+                </div>
+
+                <!-- Right: Product Purchase Details -->
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <div class="mb-3 sm:mb-4">
+                            <span class="font-mono text-[10px] bg-hazard text-white px-2 py-0.5 rounded font-bold uppercase tracking-widest hidden" id="new-tag">NEW RELEASE</span>
+                        </div>
+                        <h1 id="product-title" class="font-display text-white text-3xl sm:text-5xl md:text-6xl leading-[0.9] mb-3 sm:mb-4">PRODUCT TITLE</h1>
+                        <div id="product-price" class="font-mono text-xl sm:text-2xl font-bold text-citron mb-4 sm:mb-6">₹0</div>
+                        <p id="product-short-desc" class="text-concrete/70 text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8">Short description details here.</p>
+
+                        <!-- Size Selector -->
+                        <div class="mb-6 relative">
+                            <span class="font-mono text-[9px] tracking-wider text-steel block mb-2.5 sm:mb-3">SELECT SIZE</span>
+                            <div class="flex flex-wrap gap-2 size-container" id="product-size-container">
+                                <!-- sizes -->
+                            </div>
+                        </div>
+
+                        <!-- Stepper and Add to Cart -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8">
+                            <!-- Quantity stepper -->
+                            <div class="flex items-center justify-between sm:justify-start gap-3 border border-white/10 rounded overflow-hidden font-mono h-12 bg-white/[0.02]">
+                                <button id="qty-minus" class="qty-btn px-4 h-full bg-white/5 hover:bg-white/10 text-white font-bold text-sm">-</button>
+                                <span id="qty-display" class="w-8 text-center font-bold text-sm select-none">1</span>
+                                <button id="qty-plus" class="qty-btn px-4 h-full bg-white/5 hover:bg-white/10 text-white font-bold text-sm">+</button>
+                            </div>
+
+                            <button id="product-add-btn" class="btn-hazard h-12 justify-center w-full sm:w-auto sm:flex-1 text-xs sm:text-sm">
+                                ADD TO BAG &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Technical specifications snippet -->
+                    <div class="border-t border-white/10 pt-6">
+                        <div class="grid grid-cols-2 gap-4 font-mono text-[10px] text-steel">
+                            <div>
+                                <span class="block">FIT TYPE</span>
+                                <span class="text-white block mt-1" id="spec-fit">OVERSIZED</span>
+                            </div>
+                            <div>
+                                <span class="block">FABRIC SPEC</span>
+                                <span class="text-white block mt-1" id="spec-fabric">HEAVY COTTON</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs/Accordion Section -->
+            <div class="border-t border-white/10 pt-8 sm:pt-12 mb-16 sm:mb-20 reveal" data-reveal>
+                <div class="flex gap-4 sm:gap-8 overflow-x-auto no-scrollbar border-b border-white/10 pb-4 mb-6 sm:mb-8 font-mono text-[11px] sm:text-xs tracking-widest uppercase whitespace-nowrap">
+                    <button class="tab-btn active pb-2 focus:outline-none shrink-0" data-tab="details">SPEC DETAILS</button>
+                    <button class="tab-btn pb-2 focus:outline-none shrink-0" data-tab="materials">MATERIALS & CARE</button>
+                    <button class="tab-btn pb-2 focus:outline-none shrink-0" data-tab="shipping">SHIPPING SPEC</button>
+                </div>
+
+                <div class="tab-content active font-mono text-xs text-steel leading-relaxed max-w-2xl" id="tab-details">
+                    <p id="product-long-desc">Long description text here.</p>
+                </div>
+                <div class="tab-content font-mono text-xs text-steel leading-relaxed max-w-2xl" id="tab-materials">
+                    <span class="block text-white mb-2 uppercase">Composition:</span>
+                    <p id="product-materials" class="mb-4">Heavy cotton details.</p>
+                    <span class="block text-white mb-2 uppercase">Washing Instructions:</span>
+                    <p id="product-care">Wash instructions.</p>
+                </div>
+                <div class="tab-content font-mono text-xs text-steel leading-relaxed max-w-2xl" id="tab-shipping">
+                    <span class="block text-white mb-2 uppercase">Dispatch Timeline:</span>
+                    <p class="mb-4">All orders are dispatched from our Mumbai facility within 24-48 business hours. You will receive WhatsApp delivery updates dynamically.</p>
+                    <span class="block text-white mb-2 uppercase">Return Policy:</span>
+                    <p>Due to the limited and exclusive drop nature of KRZEE streetwear catalog, we only accept exchanges for sizing defects. Reach our support desk at info@krzee.in.</p>
+                </div>
+            </div>
+
+            <!-- You Might Also Like Section -->
+            <div class="border-t border-white/10 pt-12 sm:pt-16 reveal" data-reveal>
+                <div class="tag-label text-citron mb-6 sm:mb-10">RECOMMENDED — BATCH B</div>
+                <h2 class="font-display text-white text-2xl sm:text-3xl md:text-4xl leading-none mb-8 sm:mb-12">You Might <span class="text-hazard">Also Like</span></h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="related-grid">
+                    <!-- cards dynamic -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer Container -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Core E-commerce Engine -->
+    <script src="krzee-products.js"></script>
+    <script src="krzee-cart.js"></script>
+    <script src="krzee-nav-footer.js"></script>
+
+    <script>
+        (function() {
+            "use strict";
+
+            let product = null;
+            let selectedColor = null;
+            let currentQty = 1;
+            let wishlist = [];
+
+            try {
+                wishlist = JSON.parse(localStorage.getItem('krzee_wishlist')) || [];
+            } catch (e) {
+                wishlist = [];
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const params = new URLSearchParams(window.location.search);
+                const productId = params.get('id');
+                
+                if (productId && window.products) {
+                    product = window.products.find(p => p.id === productId);
+                }
+
+                if (!product) {
+                    document.getElementById('not-found-state').classList.remove('hidden');
+                } else {
+                    document.getElementById('product-detail-content').classList.remove('hidden');
+                    selectedColor = product.colorways[0];
+                    renderProductDetails();
+                    renderRelatedProducts();
+                    setupProductControls();
+                }
+                initScrollReveals();
+            });
+
+            function renderProductDetails() {
+                // Breadcrumbs & Tags
+                document.getElementById('breadcrumb-category').textContent = product.category.toUpperCase();
+                document.getElementById('breadcrumb-title').textContent = product.title.toUpperCase();
+                if (product.isNew) document.getElementById('new-tag').classList.remove('hidden');
+                
+                // Titles & descriptions
+                document.getElementById('product-title').textContent = product.title;
+                document.getElementById('product-price').textContent = `₹${product.price}`;
+                document.getElementById('product-short-desc').textContent = product.shortDesc;
+                document.getElementById('product-long-desc').textContent = product.longDesc;
+                document.getElementById('product-materials').textContent = product.materials;
+                document.getElementById('product-care').textContent = product.care;
+                document.getElementById('spec-fit').textContent = product.tag.replace('FIT — ', '');
+                document.getElementById('spec-fabric').textContent = product.materials.split(',')[0];
+
+                // Render dynamic SVG
+                updateLargeSVG();
+
+                // Swatches
+                const swatchContainer = document.getElementById('color-swatches');
+                swatchContainer.innerHTML = '';
+                product.colorways.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.className = `w-7 h-7 rounded-full border border-white/20 transition-transform hover:scale-110 focus:outline-none ${c.hex === selectedColor.hex ? 'scale-110 border-citron ring-2 ring-citron/50' : ''}`;
+                    btn.style.backgroundColor = c.hex;
+                    btn.setAttribute('aria-label', c.name);
+                    btn.addEventListener('click', () => {
+                        selectedColor = c;
+                        // update swatches styling
+                        document.querySelectorAll('#color-swatches button').forEach(b => {
+                            b.classList.remove('scale-110', 'border-citron', 'ring-2', 'ring-citron/50');
+                        });
+                        btn.classList.add('scale-110', 'border-citron', 'ring-2', 'ring-citron/50');
+                        document.getElementById('color-name-display').textContent = c.name.toUpperCase();
+                        updateLargeSVG();
+                    });
+                    swatchContainer.appendChild(btn);
+                });
+                document.getElementById('color-name-display').textContent = selectedColor.name.toUpperCase();
+
+                // Sizes
+                const sizeContainer = document.getElementById('product-size-container');
+                sizeContainer.innerHTML = '';
+                product.sizes.forEach(s => {
+                    const btn = document.createElement('button');
+                    btn.className = 'size-btn border border-steel/40 text-[11px] font-mono w-10 h-10 flex items-center justify-center hover:border-citron hover:text-citron transition-colors bg-transparent text-white focus:outline-none';
+                    btn.textContent = s;
+                    btn.setAttribute('data-size', s);
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('#product-size-container button').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        sizeContainer.classList.remove('shake');
+                        document.querySelectorAll('#product-size-container button').forEach(b => b.classList.remove('border-error'));
+                    });
+                    sizeContainer.appendChild(btn);
+                });
+
+                // Wishlist active state
+                const isSaved = wishlist.includes(product.id);
+                const wlBtn = document.getElementById('product-wishlist-btn');
+                if (isSaved) {
+                    wlBtn.classList.add('text-hazard', 'active');
+                    wlBtn.querySelector('.heart-icon').setAttribute('fill', '#FF4B1F');
+                }
+            }
+
+            function updateLargeSVG() {
+                const container = document.getElementById('large-svg-container');
+                let svg = '';
+                if (product.category === 'hoodie') {
+                    svg = window.hoodieSVG(selectedColor.hex);
+                } else if (product.category === 'kids') {
+                    svg = window.kidsTeeSVG(selectedColor.hex);
+                } else {
+                    svg = window.teeSVG(selectedColor.hex);
+                }
+                container.innerHTML = `
+                    <div class="relative w-full h-full flex items-center justify-center rounded-lg overflow-hidden border border-white/5">
+                        <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover rounded-lg" />
+                        <div class="absolute bottom-3 right-3 w-12 h-12 bg-asphalt/95 backdrop-blur-sm border border-white/20 p-1.5 rounded flex items-center justify-center cursor-help group/svg-tooltip z-10" title="Technical CAD Model">
+                            ${svg}
+                            <span class="absolute right-0 bottom-full mb-2 hidden group-hover/svg-tooltip:block bg-black text-[8px] font-mono text-concrete py-1 px-2 border border-white/10 whitespace-nowrap rounded">TECH SPEC</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            function setupProductControls() {
+                // Stepper quantity modification
+                const display = document.getElementById('qty-display');
+                document.getElementById('qty-minus').addEventListener('click', () => {
+                    if (currentQty > 1) {
+                        currentQty--;
+                        display.textContent = currentQty;
+                    }
+                });
+                document.getElementById('qty-plus').addEventListener('click', () => {
+                    currentQty++;
+                    display.textContent = currentQty;
+                });
+
+                // Add to bag action
+                document.getElementById('product-add-btn').addEventListener('click', () => {
+                    const activeSize = document.querySelector('#product-size-container button.active');
+                    if (!activeSize) {
+                        const container = document.getElementById('product-size-container');
+                        container.classList.add('shake');
+                        document.querySelectorAll('#product-size-container button').forEach(b => b.classList.add('border-error'));
+                        setTimeout(() => { container.classList.remove('shake'); }, 500);
+                        return;
+                    }
+                    const size = activeSize.getAttribute('data-size');
+                    
+                    // Add selected quantity of items
+                    for (let q = 0; q < currentQty; q++) {
+                        window.addToCart(product.id, size, selectedColor.name, selectedColor.hex);
+                    }
+                });
+
+                // Wishlist Toggle
+                document.getElementById('product-wishlist-btn').addEventListener('click', () => {
+                    const wlBtn = document.getElementById('product-wishlist-btn');
+                    if (wishlist.includes(product.id)) {
+                        wishlist = wishlist.filter(id => id !== product.id);
+                        wlBtn.classList.remove('text-hazard', 'active');
+                        wlBtn.querySelector('.heart-icon').setAttribute('fill', 'none');
+                    } else {
+                        wishlist.push(product.id);
+                        wlBtn.classList.add('text-hazard', 'active');
+                        wlBtn.querySelector('.heart-icon').setAttribute('fill', '#FF4B1F');
+                    }
+                    localStorage.setItem('krzee_wishlist', JSON.stringify(wishlist));
+                });
+
+                // Accordion Tabs
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                        btn.classList.add('active');
+                        const targetId = `tab-${btn.getAttribute('data-tab')}`;
+                        document.getElementById(targetId).classList.add('active');
+                    });
+                });
+            }
+
+            function renderRelatedProducts() {
+                const grid = document.getElementById('related-grid');
+                if (!grid) return;
+
+                // Recommend same-category items, exclude current
+                let related = window.products.filter(p => p.category === product.category && p.id !== product.id);
+                if (related.length === 0) {
+                    related = window.products.filter(p => p.id !== product.id).slice(0, 3);
+                }
+                related = related.slice(0, 3);
+
+                grid.innerHTML = '';
+                related.forEach(p => {
+                    const itemEl = document.createElement('article');
+                    itemEl.className = 'col-card group relative bg-asphalt text-concrete p-5 flex flex-col justify-between min-h-[420px] border border-white/10 rounded hover:border-citron/25 transition-all';
+                    itemEl.innerHTML = `
+                        <div class="absolute top-4 right-4 w-2 h-2 rounded-full border border-steel/50 z-20"></div>
+                        <a href="product.html?id=${p.id}" class="block cursor-pointer flex-1 flex flex-col justify-start">
+                            <div class="relative w-full h-40 mb-4 overflow-hidden bg-zinc-950/80 border border-white/5 flex items-center justify-center rounded">
+                                <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-asphalt via-transparent to-transparent opacity-80"></div>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <h4 class="font-display text-2xl leading-none group-hover:text-hazard transition-colors">${p.title}</h4>
+                                <span class="font-mono text-sm font-bold text-white">₹${p.price}</span>
+                            </div>
+                            <p class="text-concrete/60 text-[10px] leading-relaxed mb-3">${p.shortDesc}</p>
+                        </a>
+                        <!-- Size Selector -->
+                        <div class="mb-4">
+                            <span class="font-mono text-[8px] tracking-wider text-steel block mb-1">SIZE</span>
+                            <div class="flex gap-1.5 size-container" id="size-container-${p.id}">
+                                ${p.sizes.map(s => `
+                                    <button class="size-btn border border-steel/40 text-[9px] font-mono w-6 h-6 flex items-center justify-center hover:border-citron hover:text-citron transition-colors bg-transparent text-white focus:outline-none" data-size="${s}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <button class="add-to-cart-btn w-full bg-hazard text-white py-2 font-mono text-[9px] font-bold tracking-widest uppercase hover:bg-citron hover:text-asphalt transition-colors focus:outline-none" data-product="${p.id}">
+                            Add to Cart
+                        </button>
+                    `;
+
+                    // Size bindings
+                    itemEl.querySelectorAll('.size-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            itemEl.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const container = itemEl.querySelector('.size-container');
+                            container.classList.remove('shake');
+                            itemEl.querySelectorAll('.size-btn').forEach(b => b.classList.remove('border-error'));
+                        });
+                    });
+
+                    // Add to Cart action binding
+                    itemEl.querySelector('.add-to-cart-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const activeSizeBtn = itemEl.querySelector('.size-btn.active');
+                        if (!activeSizeBtn) {
+                            const container = itemEl.querySelector('.size-container');
+                            container.classList.add('shake');
+                            itemEl.querySelectorAll('.size-btn').forEach(b => b.classList.add('border-error'));
+                            setTimeout(() => { container.classList.remove('shake'); }, 500);
+                            return;
+                        }
+                        const size = activeSizeBtn.getAttribute('data-size');
+                        window.addToCart(p.id, size, p.colorways[0].name, p.colorways[0].hex);
+                    });
+
+                    grid.appendChild(itemEl);
+                });
+            }
+
+            function initScrollReveals() {
+                const progressEl = document.getElementById('scroll-progress');
+                const scrollTopBtn = document.getElementById('scroll-to-top');
+
+                function handleScrollState() {
+                    const scrollY = window.scrollY;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    if (docHeight > 0 && progressEl) {
+                        const progressPct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+                        progressEl.style.width = `${progressPct}%`;
+                    }
+                    if (scrollTopBtn) {
+                        if (scrollY > 300) {
+                            scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                        } else {
+                            scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                        }
+                    }
+                }
+
+                window.addEventListener('scroll', handleScrollState, { passive: true });
+
+                if (scrollTopBtn) {
+                    scrollTopBtn.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                if (window.gsap && window.ScrollTrigger) {
+                    gsap.registerPlugin(ScrollTrigger);
+                    const revealElements = document.querySelectorAll('[data-reveal]');
+                    revealElements.forEach(el => {
+                        gsap.set(el, { opacity: 0, y: 30 });
+                        ScrollTrigger.create({
+                            trigger: el,
+                            start: 'top 88%',
+                            once: true,
+                            onEnter: () => {
+                                gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
+                            }
+                        });
+                    });
+                    ScrollTrigger.refresh();
+                } else if (window.gsap) {
+                    gsap.set('[data-reveal]', { opacity: 0, y: 30 });
+                    gsap.to('[data-reveal]', {
+                        opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12
+                    });
+                }
+            }
+
+        })();
+    </script>
+
+    <!-- Scroll To Top Button -->
+    <button id="scroll-to-top" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 w-11 h-11 bg-asphalt/90 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-concrete hover:text-citron hover:border-citron hover:shadow-[0_0_15px_rgba(214,255,74,0.3)] opacity-0 pointer-events-none translate-y-4 transition-all duration-300 group">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-y-0.5">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+</body>
+
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRZEE — THE FULL RANGE // DROP 01</title>
+    <meta name="description" content="Shop the complete KRZEE catalog of premium streetwear. Explore oversized t-shirts, hoodies, matching couple sets, and active young trendsetter fits.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind for utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        asphalt: '#121212',
+                        concrete: '#F3F1EA',
+                        hazard: '#FF4B1F',
+                        citron: '#D6FF4A',
+                        steel: '#6B6D70',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="krzee-shared.css">
+</head>
+
+<body class="bg-asphalt text-concrete font-body antialiased grain">
+
+    <!-- Scroll Reading Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-hazard via-citron to-hazard z-[100] w-0 transition-all duration-75"></div>
+
+    <!-- Nav Container -->
+    <div id="site-nav"></div>
+
+    <!-- Main Catalog Section -->
+    <main class="max-w-[1400px] mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-16 sm:pb-24 relative z-10">
+        <!-- Hero Tag -->
+        <div class="mb-4 sm:mb-6 reveal" data-reveal>
+            <div class="tag-label text-citron">THE FULL RANGE — DROP 01</div>
+        </div>
+        
+        <!-- Headline -->
+        <h1 class="font-display text-white text-4xl sm:text-6xl md:text-[6rem] leading-[0.9] mb-8 sm:mb-12 reveal" data-reveal>
+            Every <span class="text-hazard">Piece.</span>
+        </h1>
+
+        <!-- Controls Bar (Filters & Sorting) -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 border-b border-white/10 pb-6 sm:pb-8 mb-8 sm:mb-12 reveal" data-reveal>
+            <!-- Category Chips -->
+            <div class="flex flex-wrap gap-1.5 sm:gap-2" id="filter-chips">
+                <button class="filter-chip px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[9px] sm:text-[10px] tracking-widest uppercase border border-white/20 hover:border-citron hover:text-citron transition-all bg-transparent text-white active-chip" data-cat="all">ALL</button>
+                <button class="filter-chip px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[9px] sm:text-[10px] tracking-widest uppercase border border-white/20 hover:border-citron hover:text-citron transition-all bg-transparent text-white" data-cat="oversized">OVERSIZED</button>
+                <button class="filter-chip px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[9px] sm:text-[10px] tracking-widest uppercase border border-white/20 hover:border-citron hover:text-citron transition-all bg-transparent text-white" data-cat="regular">REGULAR FIT</button>
+                <button class="filter-chip px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[9px] sm:text-[10px] tracking-widest uppercase border border-white/20 hover:border-citron hover:text-citron transition-all bg-transparent text-white" data-cat="kids">KIDS</button>
+                <button class="filter-chip px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[9px] sm:text-[10px] tracking-widest uppercase border border-white/20 hover:border-citron hover:text-citron transition-all bg-transparent text-white" data-cat="couple">COUPLES</button>
+                <button class="filter-chip px-3 py-1.5 sm:px-4 sm:py-2 font-mono text-[9px] sm:text-[10px] tracking-widest uppercase border border-white/20 hover:border-citron hover:text-citron transition-all bg-transparent text-white" data-cat="hoodie">HOODIES</button>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center justify-between sm:justify-end gap-3 w-full md:w-auto">
+                <span class="font-mono text-[9px] tracking-wider text-steel uppercase">SORT BY</span>
+                <select id="sort-select" class="bg-asphalt border border-white/20 rounded p-2 font-mono text-[10px] tracking-wider text-white focus:border-citron focus:outline-none cursor-pointer flex-1 md:flex-initial">
+                    <option value="newest">NEWEST ARRIVALS</option>
+                    <option value="price-low">PRICE: LOW TO HIGH</option>
+                    <option value="price-high">PRICE: HIGH TO LOW</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Catalog Product Grid -->
+        <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <!-- Dynamic product cards injected here -->
+        </div>
+
+        <!-- Empty state placeholder -->
+        <div id="empty-state" class="hidden py-16 sm:py-24 text-center border-2 border-dashed border-concrete/15 max-w-xl mx-auto p-6 sm:p-8 bg-black/20">
+            <div class="flex justify-center gap-3 text-steel/60 mb-6">
+                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl text-white mb-2">SPECS RETURN 0 MATCHES</h3>
+            <p class="font-mono text-[11px] text-steel tracking-wide leading-relaxed">YOUR CURRENT CONFIGURATION PRODUCED NO ENTRIES. ADJUST FILTER CHIPS OR SEARCH VALUE TO RETRIEVE SPEC CATALOG DETAILS.</p>
+        </div>
+    </main>
+
+    <!-- Footer Container -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Core E-commerce Engine -->
+    <script src="krzee-products.js"></script>
+    <script src="krzee-cart.js"></script>
+    <script src="krzee-nav-footer.js"></script>
+
+    <script>
+        (function() {
+            "use strict";
+
+            let activeCategory = 'all';
+            let currentSort = 'newest';
+            let currentSearch = '';
+            let wishlist = [];
+
+            try {
+                wishlist = JSON.parse(localStorage.getItem('krzee_wishlist')) || [];
+            } catch (e) {
+                wishlist = [];
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                // Read query params
+                const params = new URLSearchParams(window.location.search);
+                const categoryParam = params.get('cat');
+                const searchQuery = params.get('q');
+
+                if (categoryParam) {
+                    activeCategory = categoryParam;
+                    document.querySelectorAll('.filter-chip').forEach(btn => {
+                        btn.classList.remove('bg-citron', 'text-asphalt', 'border-citron');
+                        if (btn.getAttribute('data-cat') === categoryParam) {
+                            btn.classList.add('bg-citron', 'text-asphalt', 'border-citron');
+                        }
+                    });
+                }
+                if (searchQuery) {
+                    currentSearch = searchQuery;
+                    const searchInput = document.getElementById('nav-search-input');
+                    if (searchInput) searchInput.value = searchQuery;
+                }
+
+                // Render catalog
+                renderCatalog();
+                setupFilters();
+                initScrollReveals();
+            });
+
+            function renderCatalog() {
+                const grid = document.getElementById('shop-grid');
+                const empty = document.getElementById('empty-state');
+                if (!grid) return;
+
+                // 1. Filter products
+                let filtered = window.products.filter(p => {
+                    const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
+                    const matchesSearch = currentSearch === '' || 
+                        p.title.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                        p.tag.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                        p.shortDesc.toLowerCase().includes(currentSearch.toLowerCase());
+                    return matchesCategory && matchesSearch;
+                });
+
+                // 2. Sort products
+                if (currentSort === 'price-low') {
+                    filtered.sort((a, b) => a.price - b.price);
+                } else if (currentSort === 'price-high') {
+                    filtered.sort((a, b) => b.price - a.price);
+                } else {
+                    // Newest arrivals first (based on isNew flag then alphabetical)
+                    filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+                }
+
+                // 3. Render grid
+                grid.innerHTML = '';
+                if (filtered.length === 0) {
+                    grid.classList.add('hidden');
+                    empty.classList.remove('hidden');
+                    return;
+                }
+
+                grid.classList.remove('hidden');
+                empty.classList.add('hidden');
+
+                filtered.forEach((p, i) => {
+                    const isSaved = wishlist.includes(p.id);
+
+                    const el = document.createElement('article');
+                    el.className = 'col-card group relative bg-asphalt text-concrete p-7 flex flex-col justify-between min-h-[500px] overflow-hidden border border-white/10 hover:border-citron/30 transition-all duration-300';
+                    el.setAttribute('data-reveal-card', '');
+                    el.setAttribute('data-testid', 'shop-card-' + p.id);
+                    el.innerHTML = `
+                        <!-- Heart Wishlist Toggle Button -->
+                        <button class="wishlist-btn absolute top-5 left-5 text-steel hover:text-hazard transition-colors z-20 ${isSaved ? 'text-hazard active' : ''}" data-id="${p.id}">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="${isSaved ? '#FF4B1F' : 'none'}" stroke="currentColor" stroke-width="2" class="heart-icon">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                        
+                        <div class="absolute top-5 right-5 w-3.5 h-3.5 rounded-full border border-steel/50 z-20"></div>
+                        <a href="product.html?id=${p.id}" class="block cursor-pointer flex-1 flex flex-col justify-start z-10">
+                            <div class="relative w-full h-56 mb-5 overflow-hidden bg-zinc-950/80 border border-white/5 flex items-center justify-center rounded">
+                                <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-asphalt via-transparent to-transparent opacity-85"></div>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2 mb-2">
+                                <h3 class="font-display text-3xl leading-none group-hover:text-hazard transition-colors">${p.title}</h3>
+                                <span class="font-mono text-lg font-bold text-white shrink-0">₹${p.price}</span>
+                            </div>
+                            <p class="text-concrete/60 text-xs leading-relaxed mb-4">${p.shortDesc}</p>
+                        </a>
+                        
+                        <!-- Size Selector -->
+                        <div class="mb-4 relative z-20">
+                            <span class="font-mono text-[9px] tracking-wider text-steel block mb-2">SELECT SIZE</span>
+                            <div class="flex gap-2 size-container" id="size-container-${p.id}">
+                                ${p.sizes.map(s => `
+                                    <button class="size-btn border border-steel/40 text-[10px] font-mono w-7 h-7 flex items-center justify-center hover:border-citron hover:text-citron transition-colors bg-transparent text-white focus:outline-none" data-size="${s}">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col gap-3 z-20">
+                            <button class="add-to-cart-btn w-full bg-hazard text-white py-2.5 font-mono text-[10px] font-bold tracking-widest uppercase hover:bg-citron hover:text-asphalt transition-colors focus:outline-none" data-product="${p.id}">
+                                Add to Cart
+                            </button>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="font-mono text-[11px] tracking-[.18em] uppercase block" style="color: var(--citron)">${p.tag}</span>
+                                ${p.isNew ? `<span class="font-mono text-[8px] bg-hazard text-white px-1.5 py-0.5 rounded font-bold">NEW</span>` : ''}
+                            </div>
+                        </div>
+                        <span class="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 bg-hazard"></span>
+                    `;
+
+                    // Size bindings
+                    el.querySelectorAll('.size-btn').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            el.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            const container = el.querySelector('.size-container');
+                            container.classList.remove('shake');
+                            el.querySelectorAll('.size-btn').forEach(b => b.classList.remove('border-error'));
+                        });
+                    });
+
+                    // Add to Cart action binding
+                    el.querySelector('.add-to-cart-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const activeSizeBtn = el.querySelector('.size-btn.active');
+                        if (!activeSizeBtn) {
+                            const container = el.querySelector('.size-container');
+                            container.classList.add('shake');
+                            el.querySelectorAll('.size-btn').forEach(b => b.classList.add('border-error'));
+                            setTimeout(() => { container.classList.remove('shake'); }, 500);
+                            return;
+                        }
+                        const size = activeSizeBtn.getAttribute('data-size');
+                        window.addToCart(p.id, size, p.colorways[0].name, p.colorways[0].hex);
+                    });
+
+                    // Heart wishlist toggling
+                    el.querySelector('.wishlist-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleWishlist(p.id);
+                    });
+
+                    grid.appendChild(el);
+                });
+            }
+
+            function setupFilters() {
+                // Category click
+                document.querySelectorAll('.filter-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('bg-citron', 'text-asphalt', 'border-citron'));
+                        btn.classList.add('bg-citron', 'text-asphalt', 'border-citron');
+                        activeCategory = btn.getAttribute('data-cat');
+                        renderCatalog();
+                    });
+                });
+
+                // Sorting dropdown
+                const sortSelect = document.getElementById('sort-select');
+                if (sortSelect) {
+                    sortSelect.addEventListener('change', (e) => {
+                        currentSort = e.target.value;
+                        renderCatalog();
+                    });
+                }
+            }
+
+            // Expose search filtering function to nav
+            window.__KRZEE_LIVE_FILTER__ = function(q) {
+                currentSearch = q;
+                renderCatalog();
+            };
+
+            function toggleWishlist(productId) {
+                if (wishlist.includes(productId)) {
+                    wishlist = wishlist.filter(id => id !== productId);
+                } else {
+                    wishlist.push(productId);
+                }
+                localStorage.setItem('krzee_wishlist', JSON.stringify(wishlist));
+                renderCatalog();
+            }
+
+            function initScrollReveals() {
+                const progressEl = document.getElementById('scroll-progress');
+                const scrollTopBtn = document.getElementById('scroll-to-top');
+
+                function handleScrollState() {
+                    const scrollY = window.scrollY;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    if (docHeight > 0 && progressEl) {
+                        const progressPct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+                        progressEl.style.width = `${progressPct}%`;
+                    }
+                    if (scrollTopBtn) {
+                        if (scrollY > 300) {
+                            scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                        } else {
+                            scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                        }
+                    }
+                }
+
+                window.addEventListener('scroll', handleScrollState, { passive: true });
+
+                if (scrollTopBtn) {
+                    scrollTopBtn.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                if (window.gsap && window.ScrollTrigger) {
+                    gsap.registerPlugin(ScrollTrigger);
+                    const revealElements = document.querySelectorAll('[data-reveal]');
+                    revealElements.forEach(el => {
+                        gsap.set(el, { opacity: 0, y: 30 });
+                        ScrollTrigger.create({
+                            trigger: el,
+                            start: 'top 88%',
+                            once: true,
+                            onEnter: () => {
+                                gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
+                            }
+                        });
+                    });
+                    ScrollTrigger.refresh();
+                } else if (window.gsap) {
+                    gsap.set('[data-reveal]', { opacity: 0, y: 34 });
+                    gsap.to('[data-reveal]', {
+                        opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12
+                    });
+                }
+            }
+
+        })();
+    </script>
+
+    <!-- Scroll To Top Button -->
+    <button id="scroll-to-top" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 w-11 h-11 bg-asphalt/90 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-concrete hover:text-citron hover:border-citron hover:shadow-[0_0_15px_rgba(214,255,74,0.3)] opacity-0 pointer-events-none translate-y-4 transition-all duration-300 group">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-y-0.5">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+</body>
+
+</html>

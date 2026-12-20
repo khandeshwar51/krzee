@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRZEE — SECURE CHECKOUT</title>
+    <meta name="description"
+        content="Complete your KRZEE streetwear order. Review items, enter shipping details, and confirm dispatch via WhatsApp.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind for utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        asphalt: '#121212',
+                        concrete: '#F3F1EA',
+                        hazard: '#FF4B1F',
+                        citron: '#D6FF4A',
+                        steel: '#6B6D70',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="krzee-shared.css">
+</head>
+
+<body class="bg-asphalt text-concrete font-body antialiased grain bg-grid">
+
+    <!-- Scroll Reading Progress Bar -->
+    <div id="scroll-progress"
+        class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-hazard via-citron to-hazard z-[100] w-0 transition-all duration-75">
+    </div>
+
+    <!-- Nav Container -->
+    <div id="site-nav"></div>
+
+    <!-- Main Container -->
+    <main class="max-w-[1200px] mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-16 sm:pb-24 relative z-10">
+        <!-- Section Header -->
+        <div class="mb-4 sm:mb-6 reveal" data-reveal>
+            <div class="tag-label text-hazard">SECURE CHECKOUT SYSTEM</div>
+        </div>
+
+        <h1 class="font-display text-white text-4xl sm:text-6xl md:text-[5rem] leading-[0.9] mb-8 sm:mb-12 reveal"
+            data-reveal>
+            Complete <span class="text-citron">Order.</span>
+        </h1>
+
+        <!-- Form and Items Column Layout -->
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12" id="checkout-layout">
+            <!-- Left Column: Shipping details Form -->
+            <form id="checkout-page-form" class="lg:col-span-7 space-y-6 reveal" data-reveal>
+                <div class="border border-white/10 rounded-lg p-4 sm:p-6 md:p-8 bg-white/[0.01] space-y-4">
+                    <h2
+                        class="font-display text-xl sm:text-2xl text-white tracking-wide border-b border-white/10 pb-4 mb-4">
+                        Shipping Specs</h2>
+
+                    <div class="space-y-1">
+                        <label class="font-mono text-[9px] tracking-wider text-steel uppercase block">FULL NAME</label>
+                        <input required type="text" name="name"
+                            class="w-full bg-transparent border border-white/20 rounded p-3 font-mono text-[13px] sm:text-sm uppercase text-white focus:border-citron focus:outline-none"
+                            placeholder="Enter your full name" />
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="font-mono text-[9px] tracking-wider text-steel uppercase block">WHATSAPP
+                            PHONE</label>
+                        <input required type="tel" name="phone"
+                            class="w-full bg-transparent border border-white/20 rounded p-3 font-mono text-[13px] sm:text-sm text-white focus:border-citron focus:outline-none"
+                            placeholder="e.g. +91 70452 21282" />
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="font-mono text-[9px] tracking-wider text-steel uppercase block">SHIPPING
+                            ADDRESS</label>
+                        <textarea required name="address" rows="3"
+                            class="w-full bg-transparent border border-white/20 rounded p-3 font-mono text-[13px] sm:text-sm uppercase text-white focus:border-citron focus:outline-none resize-none"
+                            placeholder="House/Flat No, Street, Landmark, Area"></textarea>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="font-mono text-[9px] tracking-wider text-steel uppercase block">PIN CODE</label>
+                        <input required type="text" name="pincode" pattern="[0-9]{6}"
+                            class="w-full bg-transparent border border-white/20 rounded p-3 font-mono text-[13px] sm:text-sm text-white focus:border-citron focus:outline-none"
+                            placeholder="6-digit postal code" />
+                    </div>
+                </div>
+
+                <div
+                    class="border border-white/10 rounded-lg p-4 sm:p-6 bg-white/[0.01] font-mono text-[10px] text-steel">
+                    <span class="text-white block uppercase mb-2">Scope Boundary Notice:</span>
+                    <p class="leading-relaxed">This order will be processed and confirmed via WhatsApp. Cash on Delivery
+                        (COD) or payment links will be provided directly over messaging details. No active card
+                        authorization is executed on-site.</p>
+                </div>
+
+                <button type="submit"
+                    class="w-full btn-hazard h-12 sm:h-14 justify-center text-xs sm:text-sm font-bold tracking-widest">
+                    PLACE ORDER VIA WHATSAPP &rarr;
+                </button>
+            </form>
+
+            <!-- Right Column: Order Review -->
+            <div class="lg:col-span-5 space-y-6 reveal lg:sticky lg:top-28 self-start" data-reveal>
+                <div class="border border-white/10 rounded-lg p-4 sm:p-6 bg-white/[0.01] flex flex-col">
+                    <h2
+                        class="font-display text-xl sm:text-2xl text-white tracking-wide border-b border-white/10 pb-4 mb-4">
+                        Order Review</h2>
+
+                    <!-- Line Items List -->
+                    <div id="checkout-list-items"
+                        class="space-y-4 max-h-[360px] overflow-y-auto pr-2 mb-6 custom-scrollbar" data-lenis-prevent>
+                        <!-- items dynamic -->
+                    </div>
+
+                    <!-- Totals summary -->
+                    <div class="border-t border-white/10 pt-4 space-y-2 font-mono text-xs text-steel">
+                        <div class="flex justify-between">
+                            <span>SUBTOTAL</span>
+                            <span id="checkout-subtotal" class="text-concrete">₹0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>ESTIMATED GST (18%)</span>
+                            <span id="checkout-tax" class="text-concrete">₹0</span>
+                        </div>
+                        <div
+                            class="flex justify-between border-t border-white/10 pt-3 mt-2 text-white font-bold text-sm">
+                            <span>TOTAL AMOUNT</span>
+                            <span id="checkout-total" class="text-citron">₹0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="checkout-empty-state"
+            class="hidden py-24 text-center border-2 border-dashed border-concrete/15 max-w-xl mx-auto p-8 bg-black/20 reveal"
+            data-reveal>
+            <div class="flex justify-center gap-3 text-steel/60 mb-6">
+                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </div>
+            <h3 class="font-display text-3xl text-white mb-2">BAG IS EMPTY</h3>
+            <p class="font-mono text-[11px] text-steel tracking-wide leading-relaxed mb-8">YOU HAVE NO ITEMS TO CHECK
+                OUT. ADD STREETWEAR ITEMS TO YUR BAG FROM THE CATALOG TO PLACE AN ORDER.</p>
+            <a href="shop.html" class="btn-hazard inline-flex justify-center">BROWSE SHOP &rarr;</a>
+        </div>
+    </main>
+
+    <!-- Footer Container -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Core E-commerce Engine -->
+    <script src="krzee-products.js"></script>
+    <script src="krzee-cart.js"></script>
+    <script src="krzee-nav-footer.js"></script>
+
+    <script>
+        (function () {
+            "use strict";
+
+            document.addEventListener('DOMContentLoaded', () => {
+                renderCheckoutPage();
+                document.getElementById('checkout-page-form').addEventListener('submit', handleCheckoutPageSubmit);
+                initScrollReveals();
+            });
+
+            // Bind to window so krzee-cart.js triggers updates dynamically
+            window.__KRZEE_RENDER_CHECKOUT__ = renderCheckoutPage;
+
+            function renderCheckoutPage() {
+                const list = document.getElementById('checkout-list-items');
+                const layout = document.getElementById('checkout-layout');
+                const empty = document.getElementById('checkout-empty-state');
+                const subtotalEl = document.getElementById('checkout-subtotal');
+                const taxEl = document.getElementById('checkout-tax');
+                const totalEl = document.getElementById('checkout-total');
+                if (!list) return;
+
+                const cartItems = window.cart || [];
+                if (cartItems.length === 0) {
+                    if (layout) layout.classList.add('hidden');
+                    if (empty) empty.classList.remove('hidden');
+                    return;
+                }
+
+                if (layout) layout.classList.remove('hidden');
+                if (empty) empty.classList.add('hidden');
+
+                list.innerHTML = '';
+                let subtotal = 0;
+
+                cartItems.forEach(item => {
+                    const itemSub = item.price * item.quantity;
+                    subtotal += itemSub;
+
+                    const product = window.products.find(p => p.id === item.productId);
+                    const itemImg = product ? product.image : '';
+
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-white/[0.01] border border-white/5 rounded';
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <div class="w-12 h-12 shrink-0 bg-asphalt border border-white/10 rounded flex items-center justify-center overflow-hidden">
+                                <img src="${itemImg}" alt="${item.title}" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-display text-sm text-white truncate leading-none mb-1">${item.title}</h4>
+                                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[9px] text-steel">
+                                    <span>SIZE: ${item.size}</span>
+                                    <span>·</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full inline-block" style="background-color: ${item.colorHex}"></span>
+                                        ${item.colorName}
+                                    </span>
+                                    <span>·</span>
+                                    <span>₹${item.price}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-3 border-t sm:border-t-0 border-white/5 pt-2 sm:pt-0">
+                            <div class="flex items-center gap-1.5 border border-white/10 rounded overflow-hidden font-mono text-[9px]">
+                                <button class="qty-btn px-2 py-0.5 bg-white/5 hover:bg-white/10 text-white font-bold" onclick="window.__KRZEE_CART_QTY__('${item.productId}', '${item.size}', '${item.colorHex}', -1)">-</button>
+                                <span class="w-4 text-center font-bold">${item.quantity}</span>
+                                <button class="qty-btn px-2 py-0.5 bg-white/5 hover:bg-white/10 text-white font-bold" onclick="window.__KRZEE_CART_QTY__('${item.productId}', '${item.size}', '${item.colorHex}', 1)">+</button>
+                            </div>
+                            <button class="text-steel hover:text-hazard transition-colors bg-transparent border-none p-1 cursor-pointer" aria-label="Remove item" onclick="window.__KRZEE_CART_REMOVE__('${item.productId}', '${item.size}', '${item.colorHex}')">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(row);
+                });
+
+                const tax = Math.round(subtotal * 0.18);
+                const total = subtotal + tax;
+
+                if (subtotalEl) subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+                if (taxEl) taxEl.textContent = `₹${tax.toLocaleString('en-IN')}`;
+                if (totalEl) totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+            }
+
+            function handleCheckoutPageSubmit(e) {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                const name = fd.get('name');
+                const phone = fd.get('phone');
+                const address = fd.get('address');
+                const pincode = fd.get('pincode');
+
+                let orderText = `*NEW KRZEE ORDER*\n`;
+                orderText += `-------------------------\n`;
+                orderText += `*Customer Details:*\n`;
+                orderText += `Name: ${name}\n`;
+                orderText += `Phone: ${phone}\n`;
+                orderText += `Address: ${address}\n`;
+                orderText += `Pin Code: ${pincode}\n`;
+                orderText += `-------------------------\n`;
+                orderText += `*Items Ordered:*\n`;
+
+                let subtotal = 0;
+                window.cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                    orderText += `• ${item.title} [Size: ${item.size}, Color: ${item.colorName}] x${item.quantity} - ₹${(item.price * item.quantity).toLocaleString('en-IN')}\n`;
+                });
+
+                const tax = Math.round(subtotal * 0.18);
+                const total = subtotal + tax;
+
+                orderText += `-------------------------\n`;
+                orderText += `Subtotal: ₹${subtotal.toLocaleString('en-IN')}\n`;
+                orderText += `GST (18%): ₹${tax.toLocaleString('en-IN')}\n`;
+                orderText += `*TOTAL AMOUNT: ₹${total.toLocaleString('en-IN')}*\n`;
+                orderText += `-------------------------\n`;
+                orderText += `Please confirm my order. Thank you!`;
+
+                const waUrl = `https://wa.me/917045221282?text=${encodeURIComponent(orderText)}`;
+
+                // Open WhatsApp chat in new tab
+                window.open(waUrl, '_blank');
+
+                // Clear cart state
+                localStorage.removeItem('krzee_cart');
+
+                // Redirect active window to confirmation page
+                window.location.href = 'order-success.html';
+            }
+
+            function initScrollReveals() {
+                const progressEl = document.getElementById('scroll-progress');
+                const scrollTopBtn = document.getElementById('scroll-to-top');
+
+                function handleScrollState() {
+                    const scrollY = window.scrollY;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    if (docHeight > 0 && progressEl) {
+                        const progressPct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+                        progressEl.style.width = `${progressPct}%`;
+                    }
+                    if (scrollTopBtn) {
+                        if (scrollY > 300) {
+                            scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                        } else {
+                            scrollTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                        }
+                    }
+                }
+
+                window.addEventListener('scroll', handleScrollState, { passive: true });
+
+                if (scrollTopBtn) {
+                    scrollTopBtn.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                if (window.gsap && window.ScrollTrigger) {
+                    gsap.registerPlugin(ScrollTrigger);
+                    const revealElements = document.querySelectorAll('[data-reveal]');
+                    revealElements.forEach(el => {
+                        gsap.set(el, { opacity: 0, y: 30 });
+                        ScrollTrigger.create({
+                            trigger: el,
+                            start: 'top 88%',
+                            once: true,
+                            onEnter: () => {
+                                gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
+                            }
+                        });
+                    });
+                } else if (window.gsap) {
+                    gsap.set('[data-reveal]', { opacity: 0, y: 30 });
+                    gsap.to('[data-reveal]', {
+                        opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.12
+                    });
+                }
+            }
+
+        })();
+    </script>
+
+    <!-- Scroll To Top Button -->
+    <button id="scroll-to-top" aria-label="Scroll to top"
+        class="fixed bottom-6 right-6 z-40 w-11 h-11 bg-asphalt/90 backdrop-blur-md border border-white/20 rounded-full flex items-center justify-center text-concrete hover:text-citron hover:border-citron hover:shadow-[0_0_15px_rgba(214,255,74,0.3)] opacity-0 pointer-events-none translate-y-4 transition-all duration-300 group">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-y-0.5">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+</body>
+
+</html>
